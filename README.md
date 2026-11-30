@@ -79,6 +79,10 @@ Replies appear in the **RSVPs** tab: one row per invitation, updated in place if
 answer. Edits to the **Guests** tab apply straight away. After changing the script itself, use
 **Deploy → Manage deployments → Edit → New version** to publish it.
 
+If the **RSVPs** tab already has an invitation more than once, choose **removeDuplicateRsvps** in the
+script editor's function menu and press **Run**. It keeps each invitation's latest reply and saves a
+backup copy of the tab first.
+
 Without `VITE_RSVP_ENDPOINT`, `npm run dev` uses a handful of sample guests (try "Pat Solon" or
 "Maria Santos") and logs replies to the browser console instead of saving them.
 

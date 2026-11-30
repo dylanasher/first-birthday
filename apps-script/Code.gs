@@ -117,6 +117,55 @@ function doGet(e) {
   return json({ ok: true, results: results });
 }
 
+// Ignores case, accents and stray spaces, so small edits to a name still count as the same name.
+function rsvpText(v) {
+  return String(v || '').normalize('NFD').replace(/[̀-ͯ​-‍﻿]/g, '')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// Returns keyFor(name, party), which is equal for two RSVP rows of the same invitation. The name
+// alone decides, so editing a guest's party doesn't start a second row. Only when two invitations
+// share a name does the party tell them apart.
+function rsvpKeyMaker(guests) {
+  var seen = {};
+  guests.forEach(function (g) { var n = rsvpText(g.name); seen[n] = (seen[n] || 0) + 1; });
+  return function (name, party) {
+    var n = rsvpText(name);
+    return seen[n] > 1 ? n + '|' + splitList(party).map(rsvpText).join(',') : n;
+  };
+}
+
+// Run once from the editor to tidy rows saved twice. Each invitation keeps its latest reply and its
+// first reply time. The RSVPs tab is copied first, as a backup.
+function removeDuplicateRsvps() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sheet = ss.getSheetByName(RSVPS_TAB);
+    if (!sheet || sheet.getLastRow() < 3) return;
+    var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, RSVP_HEADERS.length).getValues();
+    var keyFor = rsvpKeyMaker(readGuests()), kept = {}, remove = [];
+    for (var i = 0; i < rows.length; i++) {
+      if (!rsvpText(rows[i][2])) continue;
+      var key = keyFor(rows[i][2], rows[i][3]);
+      if (!(key in kept)) { kept[key] = { row: i, first: rows[i][0] }; continue; }
+      var k = kept[key];
+      if (rows[i][0] < k.first) k.first = rows[i][0];
+      if (rows[i][1] >= rows[k.row][1]) { remove.push(k.row); k.row = i; } else remove.push(i);
+    }
+    if (!remove.length) return;
+    sheet.copyTo(ss).setName(RSVPS_TAB + ' backup ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH.mm.ss'));
+    Object.keys(kept).forEach(function (name) {
+      sheet.getRange(kept[name].row + 2, 1).setValue(kept[name].first);
+    });
+    remove.sort(function (a, b) { return b - a; }); // bottom up, so row numbers stay right
+    remove.forEach(function (r) { sheet.deleteRow(r + 2); });
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // POST (text/plain JSON) { id, name, attending: 'yes'|'no', count, note, searched }  ->  { ok }
 //      or { action: 'wish', name, text }  ->  { ok }
 function doPost(e) {
@@ -145,9 +194,10 @@ function doPost(e) {
     // one row per invitation: update it if they've replied before
     var last = sheet.getLastRow(), existing = -1;
     if (last >= 2) {
+      var keyFor = rsvpKeyMaker(guests), key = keyFor(guest.name, party);
       var keys = sheet.getRange(2, 3, last - 1, 2).getValues();
       for (var r = 0; r < keys.length; r++) {
-        if (keys[r][0] === guest.name && keys[r][1] === party) { existing = r + 2; break; }
+        if (keyFor(keys[r][0], keys[r][1]) === key) { existing = r + 2; break; }
       }
     }
     if (existing > 0) {
@@ -156,6 +206,7 @@ function doPost(e) {
     } else {
       sheet.appendRow(row);
     }
+    SpreadsheetApp.flush(); // save before unlocking, so a reply sent at the same moment sees this row
   } finally {
     lock.releaseLock();
   }
