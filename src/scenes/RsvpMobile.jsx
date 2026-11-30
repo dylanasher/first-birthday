@@ -361,7 +361,7 @@ export default class RsvpMobile extends React.Component {
             </button>
           </div>
           <div className="scroll">
-            {v.isRsvp ? <RsvpFlow onStep={v.rsvpStep} onCelebrate={v.rsvpStep} /> : null}
+            {v.isRsvp ? <RsvpFlow onStep={v.rsvpStep} onCelebrate={v.rsvpStep} onWish={v.showWish} /> : null}
             {v.isWish ? (
               <>
                 <div className="panel">

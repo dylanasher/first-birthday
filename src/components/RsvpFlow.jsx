@@ -38,15 +38,17 @@ const parseDay = (v) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(
 
 export function rsvpStrip(now = Date.now()) {
   const dl = parseDay(RSVP_DEADLINE), st = parseDay(INVITES_SENT) || [2026, 10, 14];
-  if (!dl) return { label: '[RSVP deadline]', left: 'Date to come', pct: 0.06, placeholder: true, aria: 'RSVP deadline coming soon' };
+  if (!dl) return { label: '[RSVP deadline]', left: 'Date to come', pct: 0.06, placeholder: true, closed: false, aria: 'RSVP deadline coming soon' };
   const end = Date.UTC(dl[0], dl[1], dl[2], 15, 59, 59); // 23:59:59 on the deadline day in Manila
   const start = Date.UTC(st[0], st[1], st[2], -8, 0, 0); // 00:00 on the invites-sent day in Manila
   const mn = new Date(now + 8 * 3600000); // "today" in Manila
   const days = Math.round((Date.UTC(dl[0], dl[1], dl[2]) - Date.UTC(mn.getUTCFullYear(), mn.getUTCMonth(), mn.getUTCDate())) / 86400000);
-  const left = now > end ? 'RSVP closed' : days <= 0 ? 'Last day' : days === 1 ? '1 day left' : days + ' days left';
+  const closed = now > end;
+  const left = closed ? 'RSVP closed' : days <= 0 ? 'Last day' : days === 1 ? '1 day left' : days + ' days left';
   const pct = Math.max(0, Math.min(1, (now - start) / Math.max(1, end - start)));
   const label = MON[dl[1]] + ' ' + dl[2];
-  return { label, left, pct, placeholder: false, aria: 'Please reply by ' + label + ', ' + left };
+  const aria = closed ? 'RSVPs closed on ' + label + '. Thank you to everyone who replied.' : 'Please reply by ' + label + ', ' + left;
+  return { label, left, pct, placeholder: false, closed, aria };
 }
 
 function DeadlineStrip() {
@@ -85,9 +87,54 @@ function Icon({ d, size = 16 }) {
 }
 const CHECK = 'M5 12.5 L10 17 L19 7';
 const SEARCH = 'M10.5 17 A6.5 6.5 0 1 1 10.5 4 A6.5 6.5 0 0 1 10.5 17 Z M15.5 15.5 L20 20';
+const STAR = 'M12 3 L14.2 9 L20.5 9.3 L15.5 13.2 L17.3 19.5 L12 15.8 L6.7 19.5 L8.5 13.2 L3.5 9.3 L9.8 9 Z';
 const SEND = 'M4 12 L20 4 L14 20 L11 13 Z';
 
-export default function RsvpFlow({ onStep, onCelebrate }) {
+// ---- after the deadline (HANDOFF-RSVP-CLOSED.md) -------------------------------------------------
+// A sealed envelope replaces the form and the "thank you" step. Wishes stay open.
+function ClosedCard({ onWish }) {
+  const s = rsvpStrip();
+  return (
+    <div className="closed panel rsvpflow">
+      <div className="env a" aria-hidden="true">
+        <svg viewBox="0 0 86 62">
+          <rect x="2" y="2" width="82" height="58" rx="7" fill="#FFF7E3" stroke="#D9B867" style={{ strokeWidth: 2 }} />
+          <path d="M4 6 L43 36 L82 6" fill="none" stroke="#D9B867" style={{ strokeWidth: 2, strokeLinejoin: 'round' }} />
+          <path d="M4 58 L32 30 M82 58 L54 30" fill="none" stroke="#E8D3A0" style={{ strokeWidth: 1.6 }} />
+        </svg>
+        <span className="wax">D</span><i className="tw t1" /><i className="tw t2" /><i className="tw t3" />
+      </div>
+      <p className="donet a">RSVPs are closed</p>
+      <p className="p a">Thank you to everyone who replied! We're counting down the days until we celebrate Dylan together on December 13.</p>
+      <div className="rb rbdone a" role="note" aria-label={s.aria}>
+        <div className="rbtop"><p className="rbt">Replies closed {s.label}</p><p className="rbl">See you soon</p></div>
+        <div className="rbtrack" aria-hidden="true"><span className="rbfill" /><span className="rbdot" /></div>
+        <div className="rbends" aria-hidden="true"><span>Invites sent</span><span>RSVP closed</span></div>
+      </div>
+      <button className="send a" type="button" onClick={onWish}>Leave a wish for Dylan <Icon d={STAR} size={17} /></button>
+      <p className="cnote a">Need to change your reply? Please message <b>Dave or Alyana</b> directly.</p>
+    </div>
+  );
+}
+
+// The RSVP tab: the reply form until the deadline passes, then the closed card (it flips on its own).
+export default function RsvpFlow({ onStep, onCelebrate, onWish }) {
+  const [closed, setClosed] = useState(() => rsvpStrip().closed);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (closed) return undefined;
+    const t = setInterval(() => setClosed(rsvpStrip().closed), 1000);
+    return () => clearInterval(t);
+  }, [closed]);
+  // on a live flip, animate the card in (the chapter's intro or tab switch handles the first paint)
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    if (closed && onStep) onStep();
+  }, [closed]); // eslint-disable-line react-hooks/exhaustive-deps
+  return closed ? <ClosedCard onWish={onWish} /> : <RsvpForm onStep={onStep} onCelebrate={onCelebrate} />;
+}
+
+function RsvpForm({ onStep, onCelebrate }) {
   const [st, setSt] = useState(() => loadSaved() || { step: 'find', query: '', results: [], guest: null, attending: 'yes', count: 1, note: '', sent: null });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
