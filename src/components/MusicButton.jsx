@@ -7,7 +7,8 @@ import './MusicButton.css';
 const PHONE_SPOT = {
   OpeningMobile: { right: 12, bottom: 14 },
   DetailsMobile: { right: 12, bottom: 'calc(clamp(320px, 56.4cqh, 620px) + 14px)' },
-  MilestonesMobile: { left: 12, bottom: 'calc(clamp(320px, 55.2cqh, 600px) + 14px)' },
+  // --sheeth: the panel's real height, set by the chapter (it shrinks in the photoshoot gallery)
+  MilestonesMobile: { left: 12, bottom: 'calc(var(--sheeth, clamp(320px, 55.2cqh, 600px)) + 8px)' },
   DressCodeMobile: { right: 12, bottom: 'calc(clamp(300px, 47.4cqh, 560px) + 14px)' },
   DosDontsMobile: { right: 12, bottom: 'calc(clamp(300px, 51cqh, 580px) + 14px)' },
   RsvpMobile: { right: 12, bottom: 'calc(clamp(330px, 61.6cqh, 640px) + 14px)' },
@@ -53,7 +54,10 @@ export default function MusicButton({ variant, scene }) {
       if (now !== size) { size = now; place(false); }
     });
     ro.observe(layer);
-    return () => ro.disconnect();
+    // a chapter whose panel changes height (Chapter 3's gallery) asks the sprite to walk to the new spot
+    const onSpot = () => place(true);
+    window.addEventListener('musspot', onSpot);
+    return () => { ro.disconnect(); window.removeEventListener('musspot', onSpot); };
   }, [variant, scene]);
 
   const desktop = variant === 'desktop';

@@ -48,7 +48,7 @@
 .dc-MilestonesDesktop .mbtn.dim{opacity:.45}
 .dc-MilestonesDesktop .primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#264D35;color:#F5EBD5;font-family:'IM Fell English',Georgia,serif;font-size:19px;cursor:pointer;box-shadow:0 8px 18px rgba(16,42,32,.25);transition:transform .2s ease}
 .dc-MilestonesDesktop .primary:hover{transform:translateY(-2px)}
-.dc-MilestonesDesktop .primary:focus-visible,.dc-MilestonesDesktop .ghost:focus-visible,.dc-MilestonesDesktop .next:focus-visible,.dc-MilestonesDesktop .thumb:focus-visible,.dc-MilestonesDesktop .arrow:focus-visible{outline:2px solid #C9A24E;outline-offset:3px}
+.dc-MilestonesDesktop .primary:focus-visible,.dc-MilestonesDesktop .ghost:focus-visible,.dc-MilestonesDesktop .next:focus-visible,.dc-MilestonesDesktop .arrow:focus-visible{outline:2px solid #C9A24E;outline-offset:3px}
 .dc-MilestonesDesktop .ghost{min-height:44px;padding:0 14px;border:0;background:transparent;color:#264D35;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dc-MilestonesDesktop .foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;box-sizing:border-box;padding:22px 34px 26px;border-top:1px solid rgba(94,74,54,.18)}
 .dc-MilestonesDesktop .dot{width:7px;height:7px;border-radius:50%;background:rgba(38,77,53,.3)}
@@ -59,14 +59,6 @@
 .dc-MilestonesDesktop .v-gallery .sheet .body{flex:1;padding:16px 30px;overflow:visible}
 .dc-MilestonesDesktop .v-gallery .sheet .foot{border-top:0;border-left:1px solid rgba(94,74,54,.18);padding:22px 30px;gap:24px}
 .dc-MilestonesDesktop .v-gallery .chtitle{left:40px;width:1360px;top:30px}
-/* photoshoot strip */
-.dc-MilestonesDesktop .stripwrap{position:absolute;left:40px;width:1360px;top:112px;height:610px;z-index:5}
-.dc-MilestonesDesktop .strip{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;align-items:center;padding:0 485px;box-sizing:border-box;scrollbar-width:none}
-.dc-MilestonesDesktop .strip::-webkit-scrollbar{display:none}
-.dc-MilestonesDesktop .thumb{flex:none;scroll-snap-align:center;width:390px;padding:14px 14px 16px;border:0;border-radius:8px;background:#FFFCF4;box-shadow:0 18px 34px rgba(16,42,32,.3);cursor:pointer;text-align:left;transition:transform .25s ease}
-.dc-MilestonesDesktop .thumb:hover{transform:translateY(-4px) rotate(-1deg)}
-.dc-MilestonesDesktop .thumb .ph,.dc-MilestonesDesktop .thumb img{display:block;width:362px;height:480px;border-radius:4px;object-fit:cover}
-.dc-MilestonesDesktop .thumb p{margin:8px 2px 0;min-height:16px;font-size:13px;color:#5E4A36}
 .dc-MilestonesDesktop .arrow{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(245,235,213,.6);background:rgba(16,42,32,.55);color:#F5EBD5;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:6}
 .dc-MilestonesDesktop .lb{position:absolute;inset:0;z-index:40;background:rgba(16,42,32,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .dc-MilestonesDesktop .lb .ph,.dc-MilestonesDesktop .lb img{width:520px;height:660px;border-radius:8px;object-fit:cover;box-shadow:0 24px 50px rgba(0,0,0,.45)}
@@ -118,3 +110,54 @@ background-size:100% 100%,cover,cover,cover,cover;background-position:0 0,50% 50
 
 /* the postage stamp on the photo card: a soot sprite holding a star (was a leaf) */
 .dc-MilestonesDesktop .card .stamp img.stamp-soot{display:block;max-width:none;max-height:none;position:static;border-radius:0;box-shadow:none;transform:none;width:34px;height:34px;object-fit:contain}
+
+/* pre-birthday photoshoot: polaroids pegged on a clothesline, gently swaying; swipe along the line, tap to enlarge */
+.dc-MilestonesDesktop .cline{position:absolute;z-index:6;left:0;right:0;top:132px;height:610px;--ph:390px;--pad:12px;--gap:64px}
+.dc-MilestonesDesktop .cltrack{display:flex;height:100%;padding:0 96px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.dc-MilestonesDesktop .cltrack::-webkit-scrollbar{display:none}
+.dc-MilestonesDesktop .cltrack.drag{cursor:grabbing;scroll-snap-type:none}
+.dc-MilestonesDesktop .cltrack.drag .pol{pointer-events:none}
+.dc-MilestonesDesktop .cltrack{cursor:grab}
+.dc-MilestonesDesktop .clitem{flex:none;position:relative;height:100%;width:calc(var(--ph) * var(--ar) + 2 * var(--pad) + var(--gap));scroll-snap-align:center}
+.dc-MilestonesDesktop .rope{position:absolute;left:-1px;top:0;width:calc(100% + 2px);height:24px;overflow:visible;filter:drop-shadow(0 2px 1px rgba(16,42,32,.25))}
+.dc-MilestonesDesktop .hang{position:absolute;left:0;right:0;top:9px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;rotate:var(--tilt,0deg);animation:clsway 4.4s ease-in-out infinite}
+@keyframes clsway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.dc-MilestonesDesktop .peg{position:relative;z-index:2;width:9px;height:24px;margin-bottom:-13px;border-radius:3px;background:linear-gradient(90deg,#A87648,#D9AE7E 50%,#A87648);box-shadow:0 2px 3px rgba(40,24,10,.35)}
+.dc-MilestonesDesktop .peg::after{content:"";position:absolute;left:1px;right:1px;top:9px;height:3px;border-radius:2px;background:#7A5634}
+.dc-MilestonesDesktop .pol{display:block;padding:var(--pad) var(--pad) calc(var(--pad) * 3.4);border:0;border-radius:3px;background:#FFFCF4;box-shadow:0 12px 20px rgba(16,42,32,.3),0 0 0 1px rgba(201,162,78,.18);cursor:pointer;transition:transform .25s ease;animation:clpeg .8s cubic-bezier(.3,1.45,.5,1) backwards;animation-delay:var(--d,0s)}
+.dc-MilestonesDesktop .pol:hover{transform:translateY(-4px) scale(1.02)}
+.dc-MilestonesDesktop .pol:focus-visible{outline:2px solid #F5D68A;outline-offset:3px}
+.dc-MilestonesDesktop .pol img{display:block;height:var(--ph);width:calc(var(--ph) * var(--ar));object-fit:cover;border-radius:2px;background:#E9DFCB}
+.dc-MilestonesDesktop .pnum{display:block;margin-top:5px;font-family:'Pinyon Script',cursive;line-height:1;color:#7A5E42;text-align:center}
+.dc-MilestonesDesktop .cline .arrow{top:calc(50% + 10px)}
+.dc-MilestonesDesktop .cline .arrow[style*="left"]{left:28px !important}
+.dc-MilestonesDesktop .cline .arrow[style*="right"]{right:28px !important}
+.dc-MilestonesDesktop .cline .arrow{transition:opacity .25s ease,transform .25s ease}
+.dc-MilestonesDesktop .cline[data-atstart="1"] .arrow[style*="left"],.dc-MilestonesDesktop .cline[data-atend="1"] .arrow[style*="right"]{opacity:0;pointer-events:none;transform:scale(.8)}
+.dc-MilestonesDesktop .pnum{font-size:26px}
+@keyframes clpeg{from{opacity:0;transform:translateY(-34px) rotate(-10deg)}to{opacity:1;transform:none}}
+/* (4) instant-film developing: pale and milky at first, colour blooms in over ~1.6s */
+.dc-MilestonesDesktop .pol img{filter:brightness(1.55) contrast(.42) saturate(.15) sepia(.35) blur(1.2px);transition:filter 1.6s ease-out .1s}
+.dc-MilestonesDesktop .pol.dev img{filter:none}
+.dc-MilestonesDesktop .pol.away{visibility:hidden}
+.dc-MilestonesDesktop .lb{animation:lbin .35s ease-out}
+.dc-MilestonesDesktop .lb.leaving{background:rgba(16,42,32,0);transition:background .45s ease}
+.dc-MilestonesDesktop .lb.leaving > :not(img){opacity:0;transition:opacity .2s ease}
+@keyframes lbin{from{background:rgba(16,42,32,0)}}
+/* (9) the last card on the line */
+.dc-MilestonesDesktop .endcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:calc(var(--ph) * var(--ar));height:var(--ph);padding:18px;text-align:center;border-radius:2px;background:radial-gradient(circle at 50% 30%,#FFF6DF,#F6E7C6 70%);color:#3B2E22}
+.dc-MilestonesDesktop .endcard .ek{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#9A7B4F}
+.dc-MilestonesDesktop .endcard .et{margin:0;font-family:'Pinyon Script',cursive;font-size:38px;line-height:1.05;color:#3E6E3A}
+.dc-MilestonesDesktop .endcard .es{margin:0;font-size:15.6px;line-height:1.45;color:#5E4A36}
+.dc-MilestonesDesktop .endcard .eb{margin-top:5px;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 20px;border:0;border-radius:999px;background:#2F5A2E;color:#F7EBCF;font-family:inherit;font-size:16.9px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(47,90,46,.3)}
+.dc-MilestonesDesktop .endcard .eb:hover{background:#3B6E39}
+.dc-MilestonesDesktop .endcard .eb:focus-visible{outline:2px solid #F5D68A;outline-offset:3px}
+.dc-MilestonesDesktop .endcard .hearts{color:#E39A8C;font-size:18px;letter-spacing:.3em}
+.dc-MilestonesDesktop .pol.endpol{cursor:default}
+.dc-MilestonesDesktop .pol.endpol:hover{transform:none}
+@media (prefers-reduced-motion: reduce){.dc-MilestonesDesktop .pol img{transition:none}.dc-MilestonesDesktop .lb{animation:none}}
+/* enlarged photo keeps its own shape, framed like a polaroid */
+.dc-MilestonesDesktop .lb img.big{width:min(1080px, calc(620px * var(--ar, 1)));height:auto;aspect-ratio:var(--ar, auto);object-fit:contain;max-width:none;max-height:none;border:12px solid #FFFCF4;border-bottom-width:44px;border-radius:4px}
+.dc-MilestonesDesktop .soonchip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(62,110,58,.14);color:#2F5A2E;font-size:13px;font-weight:800;letter-spacing:.04em}
+.dc-MilestonesDesktop .soonchip i{width:7px;height:7px;border-radius:50%;background:#E5A85A;box-shadow:0 0 8px 2px rgba(229,168,90,.7)}
+@media (prefers-reduced-motion: reduce){.dc-MilestonesDesktop .hang{animation:none}.dc-MilestonesDesktop .pol{animation:none}}

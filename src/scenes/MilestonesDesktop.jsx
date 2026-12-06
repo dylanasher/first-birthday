@@ -4,6 +4,7 @@ import React from 'react';
 import { gsap } from 'gsap';
 import { Link } from 'react-router-dom';
 import { css } from '../lib/css.js';
+import { PHOTOSHOOT, revealInfo, photoItems, clotheslineMethods } from '../lib/photoshoot.js';
 import './MilestonesDesktop.css';
 
 export default class MilestonesDesktop extends React.Component {
@@ -34,9 +35,8 @@ export default class MilestonesDesktop extends React.Component {
     /* only months that have a photo (and aren't "soon") become postcards in the game */
     this.playable = [];
     for (var mi = 0; mi < this.milestones.length; mi++) { if (this.milestones[mi].src && soon.indexOf(this.milestones[mi].month) < 0) this.playable.push(mi); }
-    /* photoshoot: any number of photos, optional captions */
-    this.photoshoot = [];
-    for (var p = 1; p <= 10; p++) this.photoshoot.push({ src: '', caption: '' });
+    /* photoshoot: the clothesline photos (src/lib/photoshoot.js), hidden until the reveal date */
+    this.photoshoot = PHOTOSHOOT;
     this.state = { view: 'game', order: this.shuffle(), qi: 0, picked: null, score: 0, lb: null, results: [] };
     this.root = null;
     this.strip = null;
@@ -48,10 +48,11 @@ export default class MilestonesDesktop extends React.Component {
     for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
     return a;
   }
-  componentDidMount() { this.initTrailSoon(); this.boot(); }
+  componentDidMount() { this.initTrailSoon(); this.boot(); this.initGallery(); }
   componentWillUnmount() { if (this.onMove && this.root) { this.root.removeEventListener('pointermove', this.onMove); this.root.removeEventListener('pointerleave', this.onLeave); this.root.removeEventListener('pointerdown', this.onDown); }
     clearTimeout(this.retry);
     if (this.io) this.io.disconnect();
+    this.stopGallery();
     this.tweens.forEach(function (t) { t.kill(); });
   }
   reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
@@ -224,19 +225,18 @@ export default class MilestonesDesktop extends React.Component {
     var ok = answered && picked === curItem.month;
     var score = s.score;
     var doneMsg = score === total ? 'Perfect! You know Dylan by heart.' : score >= Math.round(total * 0.75) ? "Wonderful! You've watched him grow." : score >= Math.round(total * 0.4) ? 'Lovely guesses! Every month was a new adventure.' : 'Every month brought a new surprise!';
-    var photos = this.photoshoot.map(function (p, i) {
-      return { num: i + 1, src: p.src, hasSrc: !!p.src, noSrc: !p.src, caption: p.caption || '', alt: p.caption || ('Pre-birthday photo ' + (i + 1)),
-        open: function () { self.setState({ lb: i }); } };
-    });
-    var hasPhotos = this.photoshoot.some(function (p) { return !!p.src; });
+    var photos = photoItems(this, this.photoshoot);
+    // photos stay hidden behind "Coming soon" until the reveal day (midnight, Philippine time)
+    var rv = revealInfo(this.photoshoot), hasPhotos = rv.hasPhotos;
     if (!hasPhotos) photos = [];
     var lbi = s.lb === null ? 0 : s.lb;
+    this.photoCountNow = photos.length;
     var stars = ['#F5D68A', '#E5A85A', '#FFFCF4', '#A9C46A', '#F5D68A', '#EFC3B4', '#FFFCF4', '#F5D68A', '#A9D6DF', '#E5A85A', '#FFFCF4', '#A9C46A'].map(function (c) { return { color: c }; });
-    function scrollStrip(dir) { if (self.strip) self.strip.scrollBy({ left: dir * 418, behavior: 'smooth' }); }
+    function scrollStrip(dir) { if (self.strip) self.strip.scrollBy({ left: dir * Math.round(self.strip.clientWidth * 0.7), behavior: 'smooth' }); }
     return {
       setRoot: function (el) { self.root = el; },
       goNext: function () { self.goNext(); },
-      setStrip: function (el) { self.strip = el; },
+      setStrip: function (el) { self.strip = el; self.initLine(el); },
       view: s.view,
       inGame: s.view === 'game', inDone: s.view === 'done', inGallery: s.view === 'gallery',
       notGallery: s.view !== 'gallery', notInGame: s.view !== 'game',
@@ -268,14 +268,16 @@ export default class MilestonesDesktop extends React.Component {
       trailNote: (s.results || []).length ? (s.results || []).filter(function (x) { return x === 'right'; }).length + ' of ' + (s.results || []).length + ' right' : 'Let\'s begin!',
       photos: photos, photoCount: photos.length, total: total,
       hasPhotos: hasPhotos, noPhotos: !hasPhotos, galleryStrip: s.view === 'gallery' && hasPhotos, gallerySoon: s.view === 'gallery' && !hasPhotos,
-      photoLabel: hasPhotos ? photos.length + ' photos' : 'Coming soon',
+      photoLabel: hasPhotos ? photos.length + ' photos' : 'Coming soon', revealLabel: rv.revealLabel, soonChip: rv.soonChip,
+      lbTs: function (e) { var t = e.touches && e.touches[0]; self.lbX = t ? t.clientX : null; },
+      lbTe: function (e) { var t = e.changedTouches && e.changedTouches[0]; if (self.lbX == null || !t) return; var dx = t.clientX - self.lbX; self.lbX = null; if (Math.abs(dx) < 40) return; self.setState({ lb: ((s.lb || 0) + (dx < 0 ? 1 : -1) + photos.length) % photos.length }); },
       stripPrev: function () { scrollStrip(-1); },
       stripNext: function () { scrollStrip(1); },
       lbOpen: s.lb !== null,
       lbPhoto: photos[lbi],
       lbPrev: function () { self.setState({ lb: (lbi - 1 + photos.length) % photos.length }); },
       lbNext: function () { self.setState({ lb: (lbi + 1) % photos.length }); },
-      lbClose: function () { self.setState({ lb: null }); },
+      lbClose: function () { self.closePhoto(); },
       stars: stars
     };
   }
@@ -408,57 +410,55 @@ export default class MilestonesDesktop extends React.Component {
                   Coming soon
                 </p>
                 <p className="soonp">
-                  Dylan's pre-birthday photoshoot is on its way. Check back soon for a peek at his big-day portraits!
+                  {"Dylan's pre-birthday photoshoot will be unveiled on "}{v.revealLabel}{". Check back then for a peek at his big-day portraits!"}
                 </p>
+                <span className="soonchip"><i />{v.soonChip}</span>
               </div>
             </div>
           </>
         ) : null}
         {v.galleryStrip ? (
-          <>
-            <div className="stripwrap">
-              <div className="strip" role="list" aria-label="Pre-birthday photos" ref={v.setStrip}>
-                {(v.photos || []).map((p, p$i) => (
-                  <React.Fragment key={p$i}>
-                    <button className="thumb" type="button" role="listitem" onClick={p?.open} aria-label={`Enlarge photo ${p?.num}`}>
-                      {p?.hasSrc ? (
-                        <>
-                          <img src={p?.src} alt={p?.alt} loading="lazy" />
-                        </>
-                      ) : null}
-                      {p?.noSrc ? (
-                        <>
-                          <span className="ph">
-                            <svg width="40" height="33" viewBox="0 0 34 28" aria-hidden="true" fill="none" stroke="#7A5E42" style={{"strokeWidth":"1.8","strokeLinejoin":"round"}}>
-                              <rect x="2" y="6" width="30" height="20" rx="4" />
-                              <path d="M11 6 L13.5 2 H20.5 L23 6" />
-                              <circle cx="17" cy="16" r="5.5" />
-                            </svg>
-                            <p>
-                              {"Photoshoot photo "}{p?.num}
-                            </p>
-                          </span>
-                        </>
-                      ) : null}
-                      <p>
-                        {p?.caption}
-                      </p>
+          <div className="cline">
+            <div className="cltrack" role="list" aria-label="Pre-birthday photos" ref={v.setStrip}>
+              {(v.photos || []).map((p, p$i) => (
+                <div className="clitem" role="listitem" style={css(p.itemStyle)} key={p$i}>
+                  <svg className="rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 22 100 4" fill="none" stroke="#C9A97A" style={{"strokeWidth":"2.2","vectorEffect":"non-scaling-stroke"}} /></svg>
+                  <div className="hang" style={css(p.hangStyle)}>
+                    <span className="peg" aria-hidden="true" />
+                    <button className="pol" type="button" data-i={p.idx} style={css(p.polStyle)} onClick={p.open} aria-label={`Enlarge photo ${p.num} of ${v.photoCount}`}>
+                      <img src={p.thumb} alt={p.alt} loading="lazy" />
+                      <span className="pnum">{p.label}</span>
                     </button>
-                  </React.Fragment>
-                ))}
+                  </div>
+                </div>
+              ))}
+              <div className="clitem" role="listitem" style={{"--ar":"0.82"}}>
+                <svg className="rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 22 100 4" fill="none" stroke="#C9A97A" style={{"strokeWidth":"2.2","vectorEffect":"non-scaling-stroke"}} /></svg>
+                <div className="hang" style={{"--tilt":"2deg","animationDelay":"-1.3s"}}>
+                  <span className="peg" aria-hidden="true" />
+                  <div className="pol endpol dev" style={{"--d":"1.2s"}}>
+                    <div className="endcard">
+                      <span className="hearts" aria-hidden="true">♡ ♡ ♡</span>
+                      <p className="ek">That's all for now</p>
+                      <p className="et">See you on December 13!</p>
+                      <p className="es">Thank you for celebrating Dylan's baptism and first birthday with us.</p>
+                    </div>
+                    <span className="pnum">♡</span>
+                  </div>
+                </div>
               </div>
-              <button className="arrow" type="button" style={{"left":"-10px"}} onClick={v.stripPrev} aria-label="Previous photos">
-                <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M10 3 L5 8 L10 13" fill="none" stroke="#F5EBD5" style={{"strokeWidth":"1.8","strokeLinecap":"round","strokeLinejoin":"round"}} />
-                </svg>
-              </button>
-              <button className="arrow" type="button" style={{"right":"-10px"}} onClick={v.stripNext} aria-label="Next photos">
-                <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M6 3 L11 8 L6 13" fill="none" stroke="#F5EBD5" style={{"strokeWidth":"1.8","strokeLinecap":"round","strokeLinejoin":"round"}} />
-                </svg>
-              </button>
             </div>
-          </>
+            <button className="arrow" type="button" style={{"left":"-10px"}} onClick={v.stripPrev} aria-label="Previous photos">
+              <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M10 3 L5 8 L10 13" fill="none" stroke="#F5EBD5" style={{"strokeWidth":"1.8","strokeLinecap":"round","strokeLinejoin":"round"}} />
+              </svg>
+            </button>
+            <button className="arrow" type="button" style={{"right":"-10px"}} onClick={v.stripNext} aria-label="Next photos">
+              <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6 3 L11 8 L6 13" fill="none" stroke="#F5EBD5" style={{"strokeWidth":"1.8","strokeLinecap":"round","strokeLinejoin":"round"}} />
+              </svg>
+            </button>
+          </div>
         ) : null}
         <div className="sheet">
           <div className="body">
@@ -576,12 +576,12 @@ export default class MilestonesDesktop extends React.Component {
                     <p style={{"margin":"4px 0 0","fontSize":"14px","lineHeight":"1.5","color":"#2F4B2C"}}>
                       {v.hasPhotos ? (
                         <>
-                          Use the arrows or swipe; tap a photo to see it larger.
+                          Swipe or use the arrows to stroll along the clothesline, and tap a photo to see it bigger.
                         </>
                       ) : null}
                       {v.noPhotos ? (
                         <>
-                          The photos are on their way. Stay tuned!
+                          {"The photos arrive on "}{v.revealLabel}{". Stay tuned!"}
                         </>
                       ) : null}
                     </p>
@@ -638,10 +638,10 @@ export default class MilestonesDesktop extends React.Component {
         </div>
         {v.lbOpen ? (
           <>
-            <div className="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+            <div className="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo" onTouchStart={v.lbTs} onTouchEnd={v.lbTe}>
               {v.lbPhoto?.hasSrc ? (
                 <>
-                  <img src={v.lbPhoto?.src} alt={v.lbPhoto?.alt} />
+                  <img className="big" src={v.lbPhoto?.src} alt={v.lbPhoto?.alt} style={css(v.lbPhoto?.arStyle)} />
                 </>
               ) : null}
               {v.lbPhoto?.noSrc ? (
@@ -688,3 +688,6 @@ export default class MilestonesDesktop extends React.Component {
     );
   }
 }
+
+// the clothesline, enlarged view and reveal-date logic, shared with the phone layout
+Object.assign(MilestonesDesktop.prototype, clotheslineMethods);

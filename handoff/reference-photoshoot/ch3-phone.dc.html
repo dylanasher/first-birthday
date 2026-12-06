@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dylan — Chapter 3, Milestones and Photoshoot</title>
+<script src="./support.js"></script>
+<script src="/_blob/17d4179414200efbabee22c7746b97ba"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Nunito:wght@400;600;700&amp;family=Pinyon+Script&amp;display=swap">
+<style>
+body{margin:0;background:#102A20}
+.stage{position:relative;width:100vw;height:100vh;height:100dvh;container-type:size;overflow:hidden;background:#8EC6E6;font-family:'Nunito',system-ui,sans-serif;color:#102A20}
+.layer{position:absolute;inset:0;pointer-events:none}
+/* responsive scene: the tall seaside painting (941x1672) always covers the screen like a photo set to "fill".
+   The town (60.5% across the painting) stays centred behind the postcard; the boats (44.6% down) sit just above the panel */
+.scenefit{position:absolute;--sh:max(111cqh, calc(100cqw * 1672 / 941));--sw:calc(var(--sh) * 941 / 1672);width:var(--sw);height:var(--sh);
+left:clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) * 0.605), 0px);
+top:clamp(calc(100cqh - var(--sh)), calc(40cqh - var(--sh) * 0.446), 0px)}
+/* painted seaside layers, all on one canvas so they line up */
+.lyr{position:absolute;inset:0;background-size:100% 100%;background-position:0 0;background-repeat:no-repeat;will-change:transform}
+.far{background-image:url(/_blob/ce538e121fc6040292595e145606773f)}
+.spa{background-image:url(/_blob/ad6a6b9acc6fb37496ed585eddd75f83)}
+.spb{background-image:url(/_blob/4bf65aee733749bac21047118a251af3)}
+.cld{background-image:url(/_blob/726fd04b977a48628c1ea09c24862eb6)}
+.laundry{background-image:url(/_blob/acb3c7551234cadf4a330013ad275fcb);transform-origin:26% 33.5%}
+.wall{background-image:url(/_blob/dc5099cf7876b76b6edc03e87a4d462f)}
+/* the two sailboats, placed in % of the painting so they scale with it */
+.boat{position:absolute;background-size:100% 100%;background-repeat:no-repeat;transform-origin:50% 92%;will-change:transform}
+.boat1{left:73.5388%;top:43.3014%;width:3.2944%;height:2.0933%;background-image:url(/_blob/034201e2fe23b81bb204118308593e1f)}
+.boat2{left:85.8661%;top:43.3014%;width:6.6950%;height:4.4856%;background-image:url(/_blob/c16a27c04caafb0c8f8829700a2f2410)}
+.topshade{background:linear-gradient(to bottom,rgba(16,42,32,.62) 0%,rgba(16,42,32,.25) 12%,rgba(16,42,32,0) 22%)}
+/* seagulls + floating airmail */
+.gull{position:absolute;left:0;top:0;width:24px;height:12px}
+.gull svg,.env svg,.star svg{display:block;width:100%;height:100%;overflow:visible}
+.wu{animation:flapA .5s steps(1) infinite}
+.wd{animation:flapB .5s steps(1) infinite}
+@keyframes flapA{0%{opacity:1}50%{opacity:0}}
+@keyframes flapB{0%{opacity:0}50%{opacity:1}}
+.env{position:absolute;left:0;top:0;width:28px;height:19px;filter:drop-shadow(0 2px 3px rgba(16,42,32,.25))}
+
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.display{font-family:'IM Fell English',Georgia,serif;font-weight:400}
+.lift{text-shadow:0 2px 12px rgba(16,42,32,.75),0 0 2px rgba(16,42,32,.5)}
+.chtitle{position:absolute;left:0;right:0;top:18px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#FFFCF4}
+
+/* the postcard */
+.card{position:absolute;left:50%;top:126px;width:206px;margin-left:-103px;padding:10px 10px 8px;box-sizing:border-box;background:#FFFCF4;border-radius:6px;box-shadow:0 16px 30px rgba(16,42,32,.32),0 0 0 1px rgba(201,162,78,.25);transform:rotate(-3deg);z-index:5}
+.card .ph,.card img{display:block;width:186px;height:196px;border-radius:3px;object-fit:cover}
+.cardcap{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.stamp{position:absolute;right:-8px;top:-10px;width:34px;height:40px;background:#F6E7C1;border:2px dotted #C9A24E;border-radius:3px;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 2px 4px rgba(16,42,32,.2)}
+.ph{background:linear-gradient(135deg,#F3E6C8 0%,#EAD5B2 60%,#E2C9A2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7A5E42;text-align:center}
+.ph p{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.star{position:absolute;left:50%;top:246px;width:14px;height:14px;margin:-7px 0 0 -7px;opacity:0;z-index:6;pointer-events:none}
+
+/* frosted sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;height:clamp(320px, 55.2cqh, 600px);display:flex;flex-direction:column;background:rgba(255,250,238,.6);backdrop-filter:blur(7px) saturate(1.1);-webkit-backdrop-filter:blur(7px) saturate(1.1);clip-path:polygon(0.00% 14.0px, 3.85% 11.5px, 7.74% 11.3px, 11.70% 12.2px, 15.76% 13.4px, 19.97% 13.7px, 24.36% 12.0px, 28.75% 9.2px, 33.00% 7.0px, 37.18% 5.5px, 41.36% 5.0px, 45.61% 5.8px, 50.00% 8.0px, 54.43% 9.8px, 58.78% 9.8px, 63.11% 8.8px, 67.45% 7.6px, 71.87% 7.0px, 76.41% 8.0px, 80.47% 9.1px, 84.46% 9.0px, 88.40% 8.4px, 92.29% 8.0px, 96.15% 8.6px, 100.00% 11.0px, 100% 100%, 0% 100%)}
+.body{flex:1;min-height:0;overflow-y:auto;padding:26px 20px 8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.lbl{margin:0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#5E4A36}
+.bar{height:6px;border-radius:3px;background:rgba(38,77,53,.15);margin-top:8px;overflow:hidden}
+.barfill{height:100%;border-radius:3px;background:linear-gradient(90deg,#C9A24E,#E5A85A);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.feedback{margin:12px 0 0;min-height:22px;font-size:15px;font-weight:700;text-align:center}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mbtn{min-height:44px;border-radius:14px;border:1.5px solid rgba(38,77,53,.28);background:rgba(255,252,244,.7);color:#264D35;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.mbtn:hover{background:#FFFCF4;transform:translateY(-1px)}
+.mbtn:focus-visible{outline:2px solid #C9A24E;outline-offset:2px}
+.mbtn.right{background:#3E7A4C;border-color:#3E7A4C;color:#FFFCF4}
+.mbtn.wrong{background:#E7B7A6;border-color:#C98A74;color:#5A2A1C}
+.mbtn.dim{opacity:.45}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#264D35;color:#F5EBD5;font-family:'IM Fell English',Georgia,serif;font-size:17px;cursor:pointer;box-shadow:0 6px 14px rgba(16,42,32,.25);transition:transform .2s ease}
+.primary:hover{transform:translateY(-2px)}
+.primary:focus-visible,.ghost:focus-visible,.next:focus-visible,.thumb:focus-visible{outline:2px solid #C9A24E;outline-offset:3px}
+.ghost{min-height:44px;padding:0 14px;border:0;background:transparent;color:#264D35;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foot{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 16px 14px;border-top:1px solid rgba(94,74,54,.18)}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(38,77,53,.3)}
+.dot.on{width:20px;border-radius:3px;background:#264D35}
+.next{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#264D35;color:#F5EBD5;font-family:'IM Fell English',Georgia,serif;font-size:16px;cursor:pointer}
+/* photoshoot carousel */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;margin:10px -20px 0;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+.thumb{flex:none;scroll-snap-align:center;width:210px;padding:8px 8px 10px;border:0;border-radius:6px;background:#FFFCF4;box-shadow:0 10px 20px rgba(16,42,32,.22);cursor:pointer;text-align:left}
+.thumb .ph,.thumb img{display:block;width:194px;height:240px;border-radius:3px;object-fit:cover}
+.thumb p{margin:6px 2px 0;font-size:12px;color:#5E4A36}
+/* enlarged photo */
+/* pre-birthday photoshoot: polaroids pegged on a clothesline, gently swaying; swipe along the line, tap to enlarge */
+.cline{position:absolute;z-index:6;left:0;right:0;top:var(--clt,92px);height:calc(100cqh - var(--sheeth, clamp(320px, 55.2cqh, 600px)) - var(--clt,92px) - 56px);--phmax:calc(100cqh - var(--sheeth, clamp(320px, 55.2cqh, 600px)) - var(--clt,92px) - 140px);--pad:8px;--gap:18px}
+.clitem{--ph:max(110px, min(var(--phmax), calc((100cqw - 58px) / var(--ar))))}
+@container (max-height: 720px){.cline{--clt:64px}}
+.cltrack{display:flex;height:100%;padding:0 10px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.cltrack::-webkit-scrollbar{display:none}
+.cltrack.drag{cursor:grabbing;scroll-snap-type:none}
+.cltrack.drag .pol{pointer-events:none}
+.cltrack{cursor:grab}
+.clitem{flex:none;position:relative;height:100%;width:calc(var(--ph) * var(--ar) + 2 * var(--pad) + var(--gap));scroll-snap-align:center}
+.rope{position:absolute;left:-1px;top:0;width:calc(100% + 2px);height:24px;overflow:visible;filter:drop-shadow(0 2px 1px rgba(16,42,32,.25))}
+.hang{position:absolute;left:0;right:0;top:9px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;rotate:var(--tilt,0deg);animation:clsway 4.4s ease-in-out infinite}
+@keyframes clsway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.peg{position:relative;z-index:2;width:9px;height:24px;margin-bottom:-13px;border-radius:3px;background:linear-gradient(90deg,#A87648,#D9AE7E 50%,#A87648);box-shadow:0 2px 3px rgba(40,24,10,.35)}
+.peg::after{content:"";position:absolute;left:1px;right:1px;top:9px;height:3px;border-radius:2px;background:#7A5634}
+.pol{display:block;padding:var(--pad) var(--pad) calc(var(--pad) * 3.4);border:0;border-radius:3px;background:#FFFCF4;box-shadow:0 12px 20px rgba(16,42,32,.3),0 0 0 1px rgba(201,162,78,.18);cursor:pointer;transition:transform .25s ease;animation:clpeg .8s cubic-bezier(.3,1.45,.5,1) backwards;animation-delay:var(--d,0s)}
+.pol:hover{transform:translateY(-4px) scale(1.02)}
+.pol:focus-visible{outline:2px solid #F5D68A;outline-offset:3px}
+.pol img{display:block;height:var(--ph);width:calc(var(--ph) * var(--ar));object-fit:cover;border-radius:2px;background:#E9DFCB}
+.pnum{display:block;margin-top:5px;font-family:'Pinyon Script',cursive;line-height:1;color:#7A5E42;text-align:center}
+.pnum{font-size:20px}
+.sheet.compact{height:auto}
+.sheet.compact .body{flex:none;overflow:visible;padding-top:22px;padding-bottom:6px}
+.sheet.compact .gallerybox .row{min-height:0}
+@keyframes clpeg{from{opacity:0;transform:translateY(-34px) rotate(-10deg)}to{opacity:1;transform:none}}
+/* (4) instant-film developing: pale and milky at first, colour blooms in over ~1.6s */
+.pol img{filter:brightness(1.55) contrast(.42) saturate(.15) sepia(.35) blur(1.2px);transition:filter 1.6s ease-out .1s}
+.pol.dev img{filter:none}
+.pol.away{visibility:hidden}
+.lb{animation:lbin .35s ease-out}
+.lb.leaving{background:rgba(16,42,32,0);transition:background .45s ease}
+.lb.leaving > :not(img){opacity:0;transition:opacity .2s ease}
+@keyframes lbin{from{background:rgba(16,42,32,0)}}
+/* (9) the last card on the line */
+.endcard{container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px, 2.5cqh, 9px);box-sizing:border-box;width:calc(var(--ph) * var(--ar));height:var(--ph);padding:clamp(8px, 6cqw, 16px);text-align:center;border-radius:2px;background:radial-gradient(circle at 50% 30%,#FFF6DF,#F6E7C6 70%);color:#3B2E22}
+.endcard .ek{margin:0;font-size:clamp(8px, 4.2cqw, 11px);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#9A7B4F}
+.endcard .et{margin:0;font-family:'Pinyon Script',cursive;font-size:clamp(18px, 12cqw, 34px);line-height:1.05;color:#3E6E3A}
+.endcard .es{margin:0;font-size:clamp(10px, 5.2cqw, 13px);line-height:1.45;color:#5E4A36}
+.endcard .eb{margin-top:4px;display:inline-flex;align-items:center;gap:6px;height:clamp(28px, 15cqw, 40px);padding:0 clamp(10px, 6cqw, 16px);white-space:nowrap;border:0;border-radius:999px;background:#2F5A2E;color:#F7EBCF;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(47,90,46,.3)}
+.endcard .eb{font-size:clamp(11px, 5.4cqw, 14px)}
+.endcard .eb:hover{background:#3B6E39}
+.endcard .eb:focus-visible{outline:2px solid #F5D68A;outline-offset:3px}
+.endcard .hearts{color:#E39A8C;font-size:14px;letter-spacing:.3em}
+.pol.endpol{cursor:default}
+.pol.endpol:hover{transform:none}
+@media (prefers-reduced-motion: reduce){.pol img{transition:none}.lb{animation:none}}
+/* enlarged photo keeps its own shape, framed like a polaroid */
+.lb img.big{width:min(90cqw, calc(62cqh * var(--ar, 1)));height:auto;aspect-ratio:var(--ar, auto);object-fit:contain;max-width:none;max-height:none;border:8px solid #FFFCF4;border-bottom-width:30px;border-radius:4px}
+.soonchip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(62,110,58,.14);color:#2F5A2E;font-size:12px;font-weight:800;letter-spacing:.04em}
+.soonchip i{width:7px;height:7px;border-radius:50%;background:#E5A85A;box-shadow:0 0 8px 2px rgba(229,168,90,.7)}
+@media (prefers-reduced-motion: reduce){.hang{animation:none}.pol{animation:none}}
+.lb{position:absolute;inset:0;z-index:40;background:rgba(16,42,32,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box}
+.lb .ph,.lb img{width:min(330px, 86cqw);height:auto;aspect-ratio:3/4;max-height:68cqh;border-radius:6px;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.lbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,235,213,.5);background:rgba(16,42,32,.5);color:#F5EBD5;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbtn:focus-visible{outline:2px solid #F5D68A}
+/* page turn to Chapter 4: this page curls away, revealing the sky garden */
+.nextlink{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.under4{position:absolute;inset:0;z-index:70;pointer-events:none;display:none;background-color:#C9B8E6;background-repeat:no-repeat;
+--sh:max(105cqh, calc(100cqw * 1672 / 941));--sw:calc(var(--sh) * 941 / 1672);
+background-image:linear-gradient(to bottom,rgba(70,50,100,.45) 0%,rgba(70,50,100,.12) 9%,rgba(70,50,100,0) 14%),url(/_blob/953bd7caa5e105b44d0f66810f86a79b);
+background-size:100% 100%,var(--sw) var(--sh);
+background-position:0 0,clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) * 0.5), 0px) clamp(calc(100cqh - var(--sh)), calc(13cqh - var(--sh) * 0.173), 0px)}
+.tflapwrap{position:absolute;inset:0;z-index:71;pointer-events:none;display:none;filter:drop-shadow(-8px -8px 16px rgba(16,42,32,.45))}
+.tflap{position:absolute;inset:0;background:linear-gradient(135deg,#E9DCBC 0%,#F8EFD9 55%,#E0D0A8 100%)}
+/* storybook scrollbar: a slim vine line with a glowing pill */
+.body::-webkit-scrollbar{width:10px;height:10px}
+.body::-webkit-scrollbar-track{margin:14px 0;background:linear-gradient(to right,transparent 4px,rgba(47,107,62,.22) 4px,rgba(47,107,62,.22) 6px,transparent 6px)}
+.body::-webkit-scrollbar-thumb{border-radius:999px;border:2px solid transparent;background:linear-gradient(180deg,#E5A85A,#2F6B3E) padding-box;box-shadow:inset 0 0 0 1px rgba(255,250,240,.55)}
+.body::-webkit-scrollbar-thumb:hover{border-width:1px}
+.body::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.body{scrollbar-width:thin;scrollbar-color:#2F6B3E transparent}}
+.strip::-webkit-scrollbar{width:10px;height:10px}
+.strip::-webkit-scrollbar-track{margin:0 20px;background:linear-gradient(to bottom,transparent 4px,rgba(47,107,62,.22) 4px,rgba(47,107,62,.22) 6px,transparent 6px)}
+.strip::-webkit-scrollbar-thumb{border-radius:999px;border:2px solid transparent;background:linear-gradient(90deg,#E5A85A,#2F6B3E) padding-box;box-shadow:inset 0 0 0 1px rgba(255,250,240,.55)}
+.strip::-webkit-scrollbar-thumb:hover{border-width:1px}
+.strip::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.strip{scrollbar-width:thin;scrollbar-color:#2F6B3E transparent}}
+/* bunny pointer + a trail of tiny leaves and sparkles (mouse/trackpad only) */
+@media (hover:hover) and (pointer:fine){.stage,.stage *{cursor:none !important}.stage input,.stage textarea{cursor:text !important}}
+.bunnycur{position:absolute;left:0;top:0;width:52px;height:73px;margin:-15px 0 0 -1px;background:url(/_blob/dbadbf2c44d41f6a5e3b3e01c5391ca4) 0 0/100% 100% no-repeat;pointer-events:none;z-index:96;opacity:0;transform-origin:50% 30%;filter:drop-shadow(0 4px 6px rgba(20,30,20,.3));will-change:transform}
+.trailp{position:absolute;left:0;top:0;pointer-events:none;z-index:95;will-change:transform,opacity}
+.trailp.tl{width:9px;height:9px;border-radius:80% 0 80% 0}
+.trailp.ts{width:6px;height:6px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 8px 3px rgba(247,216,115,.75)}
+/* short phones (iPhone SE and smaller): smaller title and postcard so it clears the panel */
+@container (max-height: 720px){
+.chtitle{top:10px}
+.chtitle h1{font-size:26px !important;line-height:1.02 !important}
+.card{top:96px;scale:.72;transform-origin:50% 0}
+.star{top:186px}
+}
+.mbtn.soon{opacity:.5;border-style:dashed;cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mbtn.soon:hover{transform:none;background:rgba(255,252,244,.7)}
+.mbtn.soon::after{content:'soon';font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8A6D4F}
+.soonbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:22px;background:linear-gradient(135deg,rgba(243,230,200,.92),rgba(234,213,178,.92));box-shadow:inset 0 0 0 2px rgba(255,252,244,.7),0 14px 34px rgba(40,50,30,.25);color:#5E4A36}
+.soonbox .sooncam{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,252,244,.75);box-shadow:0 6px 14px rgba(94,74,54,.18)}
+.soonbox .soont{margin:4px 0 0;font-family:'Pinyon Script',cursive;line-height:1.05;color:#3E6E3A}
+.soonbox .soonp{margin:0;line-height:1.55;color:#4A3A2A}
+.soonbox{margin:12px 0 4px;padding:20px 18px 18px}
+.soonbox .sooncam{width:58px;height:58px}
+.soonbox .soont{font-size:40px}
+.soonbox .soonp{font-size:14px}
+.trailbox{margin-top:14px}
+.vine{display:block;width:100%;height:18px;opacity:.9}
+.stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:8px}
+.stp{position:relative;aspect-ratio:4/5;border-radius:4px;display:flex;align-items:center;justify-content:center;background:rgba(255,252,244,.55);border:1.5px dashed rgba(94,74,54,.35);color:transparent;transition:background .35s ease,border-color .35s ease,transform .35s ease}
+.stp svg{width:62%;height:62%}
+.stp::after{content:'';position:absolute;inset:2px;border-radius:2px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+.stp.cur{border-style:solid;border-color:#C9A24E;background:rgba(247,216,115,.35);animation:stpPulse 1.6s ease-in-out infinite}
+.stp.right{border-style:solid;border-color:#3E7A4C;background:#6D8F62;color:#FFFCF4;transform:rotate(-4deg)}
+.stp.wrong{border-style:solid;border-color:#C98A74;background:#E7B7A6;color:#7A3B26;transform:rotate(3deg)}
+@keyframes stpPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,216,115,.0)}50%{box-shadow:0 0 0 4px rgba(247,216,115,.45)}}
+.trailtip{margin:10px 0 0;text-align:center;font-family:'Pinyon Script',cursive;font-size:19px;line-height:1.2;color:#5E4A36}
+
+/* background music: a little egg with headphones on every chapter. Music on: it bops along. Off: it dozes. */
+.mus{position:absolute;z-index:90;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mus::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,24,48,.42),rgba(16,24,48,.22) 62%,rgba(16,24,48,0));pointer-events:none}
+.mus .egg{position:absolute;inset:0;background:url(/_blob/9aaf791391ecbc4ad924b81ba5987cf7) center / contain no-repeat;filter:drop-shadow(0 2px 3px rgba(10,16,40,.45)) drop-shadow(0 0 6px rgba(255,240,200,.35));transform-origin:50% 92%;animation:eggdoze 3.6s ease-in-out infinite;transition:transform .2s}
+.mus.on .egg{background-image:url(/_blob/ecba93ddc3bc1ea5a2c2a4f6332a656a);animation:eggbop .9s ease-in-out infinite}
+.mus:hover .egg{transform:scale(1.08)}
+.mus:active .egg{transform:scale(.94)}
+.mus:focus-visible{outline:2px solid #F5D68A;outline-offset:3px}
+@keyframes eggbop{0%,100%{transform:rotate(-6deg) translateY(0)}25%{transform:rotate(0) translateY(-3px)}50%{transform:rotate(6deg) translateY(0)}75%{transform:rotate(0) translateY(-3px)}}
+@keyframes eggdoze{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.mus.tr{top:8px;right:8px}
+.mus.br{right:12px;bottom:14px}
+.mus.bl{left:18px;bottom:18px;width:58px;height:58px}
+@media (prefers-reduced-motion: reduce){.mus .egg,.mus.on .egg{animation:none}}
+</style>
+</helmet>
+
+<div class="stage" ref="{{setRoot}}">
+<button class="mus" style="left: 12px; bottom: calc(var(--sheeth, clamp(320px, 55.2cqh, 600px)) + 8px)" type="button" data-mus aria-pressed="false" aria-label="Turn music on"><span class="egg" aria-hidden="true"></span></button>
+
+<!-- painted seaside town -->
+<div class="scene layer" aria-hidden="true">
+<div class="scenefit">
+<div class="lyr far"></div>
+<div class="lyr spa"></div>
+<div class="lyr spb"></div>
+<div class="lyr cld"></div>
+<span class="boat boat1"></span>
+<span class="boat boat2"></span>
+<div class="lyr laundry"></div>
+<div class="lyr wall"></div>
+</div>
+<span class="gull g1"><svg viewBox="0 0 24 12"><path class="wu" d="M0 5 C4 1 8 1 11.4 5.6 C14 1 19 1 24 5 C19 4 15 5.2 12.4 8 L11.4 8 C8.6 5.4 4.6 4.2 0 5 Z" fill="#FBF8F0" stroke="#8A9096" style="stroke-width: .6"></path><path class="wd" d="M0 9 C4 8.4 8 7.6 11 6 L13 6 C16 7.6 20 8.4 24 9 C20 9.8 16 9.4 12.6 8.4 L11.4 8.4 C8 9.4 4 9.8 0 9 Z" fill="#FBF8F0" stroke="#8A9096" style="stroke-width: .6"></path></svg></span>
+<span class="gull g2"><svg viewBox="0 0 24 12"><path class="wu" d="M0 5 C4 1 8 1 11.4 5.6 C14 1 19 1 24 5 C19 4 15 5.2 12.4 8 L11.4 8 C8.6 5.4 4.6 4.2 0 5 Z" fill="#FBF8F0" stroke="#8A9096" style="stroke-width: .6; animation-delay: -.2s"></path><path class="wd" d="M0 9 C4 8.4 8 7.6 11 6 L13 6 C16 7.6 20 8.4 24 9 C20 9.8 16 9.4 12.6 8.4 L11.4 8.4 C8 9.4 4 9.8 0 9 Z" fill="#FBF8F0" stroke="#8A9096" style="stroke-width: .6; animation-delay: -.2s"></path></svg></span>
+<span class="env e1"><svg viewBox="0 0 28 19"><rect x="1" y="1" width="26" height="17" rx="1.5" fill="#FFF8E8" stroke="#D9C8A4" style="stroke-width: .8"></rect><path d="M1 1 L14 11 L27 1" fill="none" stroke="#D9C8A4" style="stroke-width: .8"></path><rect x="2.5" y="2.5" width="23" height="14" fill="none" stroke="#C0504D" style="stroke-width: 1.4; stroke-dasharray: 3 3"></rect></svg></span>
+<span class="env e2"><svg viewBox="0 0 28 19"><rect x="1" y="1" width="26" height="17" rx="1.5" fill="#FFF8E8" stroke="#D9C8A4" style="stroke-width: .8"></rect><path d="M1 1 L14 11 L27 1" fill="none" stroke="#D9C8A4" style="stroke-width: .8"></path><rect x="2.5" y="2.5" width="23" height="14" fill="none" stroke="#3E6EA8" style="stroke-width: 1.4; stroke-dasharray: 3 3"></rect></svg></span>
+</div>
+<div class="layer topshade"></div>
+
+<div class="chtitle">
+<p class="lift ca" style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase">Chapter III · Little Moments</p>
+<sc-if value="{{inGallery}}" hint-placeholder-val="{{ false }}">
+<h1 class="script lift ca" style="margin: 2px 0 0; font-size: 38px; line-height: 1.1; color: #F5D68A">Pre-Birthday Photoshoot</h1>
+</sc-if>
+<sc-if value="{{notGallery}}" hint-placeholder-val="{{ true }}">
+<h1 class="script lift ca" style="margin: 2px 0 0; font-size: 36px; line-height: 1.05; color: #F5D68A">Can You Guess<br>Dylan's Month?</h1>
+</sc-if>
+</div>
+
+<!-- the postcard with the mystery photo -->
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<span class="stamp" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M10 3 C6 6 4 10 6 15 C8 19 13 19 15 15 C17 10 14 6 10 3 Z" fill="#7FA552"></path><path d="M10 5 L10 18" stroke="#3E6E3A" style="stroke-width: 1"></path></svg></span>
+<sc-if value="{{cur.hasSrc}}" hint-placeholder-val="{{ false }}">
+<img src="{{cur.src}}" alt="Mystery milestone photo of Dylan">
+</sc-if>
+<sc-if value="{{cur.noSrc}}" hint-placeholder-val="{{ true }}">
+<div class="ph" role="img" aria-label="Placeholder for a milestone photo">
+<svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true" fill="none" stroke="#7A5E42" style="stroke-width: 1.8; stroke-linejoin: round"><rect x="2" y="6" width="30" height="20" rx="4"></rect><path d="M11 6 L13.5 2 H20.5 L23 6"></path><circle cx="17" cy="16" r="5.5"></circle></svg>
+<p>Milestone photo</p>
+<p style="font-weight: 600; letter-spacing: 0; text-transform: none">mystery #{{cur.num}}</p>
+</div>
+</sc-if>
+<div class="cardcap"><span class="script" style="font-size: 20px; color: #5E4A36">Which month is this?</span><span style="font-size: 11px; color: #8A6D4F">#{{cur.num}}</span></div>
+</div>
+</sc-if>
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="10">
+<span class="star"><svg viewBox="0 0 14 14"><path d="M7 0 L8.6 5.4 L14 7 L8.6 8.6 L7 14 L5.4 8.6 L0 7 L5.4 5.4 Z" fill="{{s.color}}"></path></svg></span>
+</sc-for>
+
+<!-- frosted sheet -->
+<sc-if value="{{galleryStrip}}" hint-placeholder-val="{{ false }}">
+<div class="cline">
+<div class="cltrack" role="list" aria-label="Pre-birthday photos" ref="{{setStrip}}">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="5">
+<div class="clitem" role="listitem" style="{{p.itemStyle}}">
+<svg class="rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 22 100 4" fill="none" stroke="#C9A97A" style="stroke-width: 2.2; vector-effect: non-scaling-stroke"></path></svg>
+<div class="hang" style="{{p.hangStyle}}">
+<span class="peg" aria-hidden="true"></span>
+<button class="pol" type="button" data-i="{{p.idx}}" style="{{p.polStyle}}" onClick="{{p.open}}" aria-label="Enlarge photo {{p.num}} of {{photoCount}}"><img src="{{p.thumb}}" alt="{{p.alt}}" loading="lazy"><span class="pnum">{{p.label}}</span></button>
+</div>
+</div>
+</sc-for>
+<div class="clitem" role="listitem" style="--ar: 0.95">
+<svg class="rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 22 100 4" fill="none" stroke="#C9A97A" style="stroke-width: 2.2; vector-effect: non-scaling-stroke"></path></svg>
+<div class="hang" style="--tilt: 2deg; animation-delay: -1.3s">
+<span class="peg" aria-hidden="true"></span>
+<div class="pol endpol dev" style="--d: 1.2s">
+<div class="endcard">
+<span class="hearts" aria-hidden="true">♡ ♡ ♡</span>
+<p class="ek">That's all for now</p>
+<p class="et">See you on December 13!</p>
+<p class="es">Thank you for celebrating Dylan's baptism and first birthday with us.</p>
+</div>
+<span class="pnum">♡</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<div class="{{sheetCls}}" ref="{{setSheet}}">
+<div class="body">
+
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ true }}">
+<div class="gamebox">
+<div class="row"><p class="lbl">Photo {{cur.num}} of {{total}}</p><p class="lbl" style="color: #264D35">Score {{score}}</p></div>
+<div class="bar" aria-hidden="true"><div class="barfill" style="{{barStyle}}"></div></div>
+<p class="feedback" role="status" style="{{fbStyle}}">{{feedback}}</p>
+<div class="months" role="group" aria-label="Choose the month">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<button class="mbtn {{m.cls}}" type="button" onClick="{{m.pick}}" aria-label="Month {{m.n}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 14px; min-height: 46px">
+<sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
+<button class="primary" type="button" onClick="{{nextPhoto}}">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{notAnswered}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; color: #5E4A36">Tap the month you think it is</p>
+</sc-if>
+</div>
+
+<div class="trailbox">
+<svg class="vine" viewBox="0 0 320 22" aria-hidden="true" preserveAspectRatio="none"><path d="M2 12 C40 2 70 20 110 11 S 180 3 210 12 S 280 20 318 10" fill="none" stroke="#7FA552" style="stroke-width: 1.6; stroke-linecap: round"></path><path d="M60 11 C56 4 48 4 46 8 C50 12 56 13 60 11 Z M160 9 C164 2 172 2 174 6 C170 10 164 11 160 9 Z M250 14 C246 7 238 7 236 11 C240 15 246 16 250 14 Z" fill="#A9C46A"></path><circle cx="110" cy="11" r="3" fill="#E9A7A7"></circle><circle cx="210" cy="12" r="3" fill="#F7D873"></circle></svg>
+<div class="row" style="margin-top: 8px"><p class="lbl">Your postcard trail</p><p class="lbl" style="color: #8A6D4F">{{trailNote}}</p></div>
+<div class="stamps" role="list" aria-label="Your guesses so far">
+<sc-for list="{{trail}}" as="t" hint-placeholder-count="10">
+<span class="stp {{t.cls}}" role="listitem" aria-label="{{t.label}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.icon}}" fill="none" stroke="currentColor" style="stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></span>
+</sc-for>
+</div>
+<p class="trailtip">Every postcard is a little piece of Dylan's first year.</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{inDone}}" hint-placeholder-val="{{ false }}">
+<div class="donebox" style="text-align: center; padding-top: 4px">
+<p class="lbl">All {{total}} photos guessed</p>
+<p class="display" style="margin: 6px 0 0; font-size: 64px; line-height: 1; color: #264D35">{{score}}<span style="font-size: 30px; color: #8A6D4F"> / {{total}}</span></p>
+<p class="script" style="margin: 6px 0 0; font-size: 26px; color: #5E4A36">{{doneMsg}}</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 16px">
+<button class="primary" type="button" onClick="{{toGallery}}">See the pre-birthday photoshoot</button>
+<button class="ghost" type="button" onClick="{{replay}}">Play again</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{inGallery}}" hint-placeholder-val="{{ false }}">
+<div class="gallerybox">
+<div class="row"><p class="lbl">{{photoLabel}}</p><button class="ghost" type="button" onClick="{{backToGame}}">Back to the game</button></div>
+<sc-if value="{{hasPhotos}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: #2F4B2C">Swipe the clothesline to see all {{photoCount}} photos. Tap one to see it bigger.</p>
+</sc-if>
+<sc-if value="{{noPhotos}}" hint-placeholder-val="{{ true }}">
+<div class="soonbox" role="status">
+<span class="sooncam"><svg width="30" height="25" viewBox="0 0 34 28" aria-hidden="true" fill="none" stroke="#7A5E42" style="stroke-width: 1.8; stroke-linejoin: round"><rect x="2" y="6" width="30" height="20" rx="4"></rect><path d="M11 6 L13.5 2 H20.5 L23 6"></path><circle cx="17" cy="16" r="5.5"></circle></svg></span>
+<p class="soont">Coming soon</p>
+<p class="soonp">Dylan's pre-birthday photoshoot will be unveiled on {{revealLabel}}. Check back then for a peek at his big-day portraits!</p>
+<span class="soonchip"><i></i>{{soonChip}}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+<div class="foot">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div aria-hidden="true" style="display: flex; gap: 6px; align-items: center"><span class="dot"></span><span class="dot"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ true }}">
+<button class="ghost" type="button" onClick="{{toGallery}}" style="padding: 0; min-height: 28px; text-align: left">Skip to the photoshoot</button>
+</sc-if>
+<sc-if value="{{notInGame}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #2F4B2C">Chapter 3 of 8</p>
+</sc-if>
+</div>
+<button class="next" type="button" onClick="{{goNext}}">Dress code
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8 H12 M8.5 4 L12.5 8 L8.5 12" fill="none" stroke="#F5D68A" style="stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+</button>
+<a class="nextlink" href="Ch4.dc.html" tabindex="-1" aria-hidden="true">Chapter 4</a>
+</div>
+</div>
+
+<!-- enlarged photoshoot photo -->
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div class="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo" onTouchStart="{{lbTs}}" onTouchEnd="{{lbTe}}">
+<sc-if value="{{lbPhoto.hasSrc}}" hint-placeholder-val="{{ false }}"><img class="big" src="{{lbPhoto.src}}" alt="{{lbPhoto.alt}}" style="{{lbPhoto.arStyle}}"></sc-if>
+<sc-if value="{{lbPhoto.noSrc}}" hint-placeholder-val="{{ true }}"><div class="ph" role="img" aria-label="Placeholder photo"><p>Photoshoot photo {{lbPhoto.num}}</p></div></sc-if>
+<p style="margin: 0; min-height: 18px; font-size: 14px; color: #F5EBD5">{{lbPhoto.caption}}</p>
+<div style="display: flex; gap: 14px; align-items: center">
+<button class="lbtn" type="button" onClick="{{lbPrev}}" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="#F5EBD5" style="stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"></path></svg></button>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #F5EBD5">{{lbPhoto.num}} / {{photoCount}}</p>
+<button class="lbtn" type="button" onClick="{{lbNext}}" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="#F5EBD5" style="stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"></path></svg></button>
+<button class="lbtn" type="button" onClick="{{lbClose}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="#F5EBD5" style="stroke-width: 1.8; stroke-linecap: round"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+
+<!-- page turn to Chapter 4 -->
+<div class="under4" aria-hidden="true"></div>
+<div class="tflapwrap" aria-hidden="true"><div class="tflap"></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"photosRevealOn":{"editor":"text","default":"2026-12-07","section":"Photoshoot"},"previewPhotos":{"editor":"boolean","default":false,"section":"Photoshoot"}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    /* ---- configuration: Dylan's photos go here ----
+       milestones: one entry per month; src = photo URL (leave '' for a placeholder).
+       The month is only ever read here, never shown in file names or labels. */
+    this.milestones = [
+      { month: 1, src: '/_blob/3e6ad7deac198dc7f38926d4475ca167' },
+      { month: 2, src: '/_blob/ebeac125673e2785a9b2d0277f5f7a2d' },
+      { month: 3, src: '/_blob/18b2d4effa1f29553e18e8102b00c0d4' },
+      { month: 4, src: '/_blob/03ec9255faa2454ca76f8d88fb4025d9' },
+      { month: 5, src: '/_blob/7deaec151f466773c37a71fa21f9f922' },
+      { month: 6, src: '/_blob/607f4fc287f66fc87e179705b3da9d1b' },
+      { month: 7, src: '/_blob/1d77c1275d8796f32aa10535f3e9fab3' },
+      { month: 8, src: '/_blob/a08581802e960add7958fee1ff91ec6a' },
+      { month: 9, src: '/_blob/97eeccc20ce320136540afe19782045a' },
+      { month: 10, src: '/_blob/5da28a7eb117b12fbc4bbf87d17294f8' },
+      { month: 11, src: '' },   // photo to follow
+      { month: 12, src: '' }    // photo to follow
+    ];
+    /* months that haven't happened yet: shown greyed out with a "soon" tag and left out of the game */
+    this.soonMonths = [12];
+    var soon = this.soonMonths;
+    /* only months that have a photo (and aren't "soon") become postcards in the game */
+    this.playable = [];
+    for (var mi = 0; mi < this.milestones.length; mi++) { if (this.milestones[mi].src && soon.indexOf(this.milestones[mi].month) < 0) this.playable.push(mi); }
+    /* photoshoot: any number of photos, optional captions */
+    /* photoshoot: in order 1-15. src = large photo for the enlarged view, thumb = small copy for the clothesline, ar = width / height */
+    this.photoshoot = [
+      { src: '/_blob/461d82822b5a249a968a0ca76a5025d4', thumb: '/_blob/24c7e04efaa34b0a457be552672c3ea3', ar: 1.4996, caption: '' },
+      { src: '/_blob/7b11f05074c078aad9e9eab37863a5cd', thumb: '/_blob/a5ae2cf20a93ff5e073f1c34925d1084', ar: 0.6475, caption: '' },
+      { src: '/_blob/4dc2b412cca600d689c03a9e84f6ea37', thumb: '/_blob/531266efeb372a3785f6ddd34e3e92e8', ar: 0.7506, caption: '' },
+      { src: '/_blob/c9da3ec1a97e9ae922db3e6c2a21c886', thumb: '/_blob/d78d4d4f4b00156516a1ee5b9edce3c9', ar: 1.4886, caption: '' },
+      { src: '/_blob/37eaa40c16d2bf12506b15f59ed698e6', thumb: '/_blob/1adb249d9ded668fae3f0b0cefc4da39', ar: 0.6664, caption: '' },
+      { src: '/_blob/fcfc65ace0ed96fefbed5d8ba2b093a7', thumb: '/_blob/793a8ea78f24a2fee5caf990a8bc86a1', ar: 1.4681, caption: '' },
+      { src: '/_blob/80771525031c783aec092b02082384af', thumb: '/_blob/411669bbfd74ff41b5d1ac651e07cc56', ar: 0.7742, caption: '' },
+      { src: '/_blob/f3b0f09fb9c1d8dfa82e0ff9522dc327', thumb: '/_blob/13c810008db7f565feb622c56ddcb6ff', ar: 0.6664, caption: '' },
+      { src: '/_blob/552d7e35cbf3dbf893e2bbed9abae4e8', thumb: '/_blob/9c28d2517393f903c2505873cbb813eb', ar: 0.6664, caption: '' },
+      { src: '/_blob/d05dc56f2f6960b60cbaef7b6abfde54', thumb: '/_blob/3a1b8a4fdd34159eabc29fce9007add0', ar: 0.6758, caption: '' },
+      { src: '/_blob/949d516178771c46f5752bc2014192c5', thumb: '/_blob/d6d5840fb5c4fb32b683619d3f3fa56a', ar: 1.3714, caption: '' },
+      { src: '/_blob/6c499418485175c25770667ecf4a6c36', thumb: '/_blob/8245fc2f4611eea722ce193a5d675ec0', ar: 1.4996, caption: '' },
+      { src: '/_blob/5aae03c6685590db85ac9ce41709d167', thumb: '/_blob/ba4498955c702c8c4311f7a9890952b7', ar: 1.4697, caption: '' },
+      { src: '/_blob/f6276dceb10b7eb4c8b41a242b249fc5', thumb: '/_blob/552b5ca62120923e0243c8c889bef89b', ar: 1.4760, caption: '' },
+      { src: '/_blob/83a2373076b7b20650aec8a125eefc22', thumb: '/_blob/e01333169f83b8dd785a01fb10724f6d', ar: 0.7207, caption: '' }
+    ];
+
+    this.state = { view: 'game', order: this.shuffle(), qi: 0, picked: null, score: 0, lb: null, results: [] };
+    this.root = null;
+    this.tweens = [];
+    this.tries = 0;
+  }
+  shuffle() {
+    var a = (this.playable || []).slice();
+    for (var j = a.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  componentDidMount() { this.initMusic(); this.initTrailSoon(); this.boot(); this.initGallery(); }
+  /* clothesline: drag with the mouse or use the mouse wheel to scroll it sideways; the desktop arrows hide at either end */
+  initLine(el) {
+    if (!el || el.clInit) return; el.clInit = true;
+    this.initDevelop(el);
+    var down = null, moved = false;
+    var ends = function () {
+      var wrap = el.parentNode; if (!wrap || !el.clientWidth) return;
+      var max = el.scrollWidth - el.clientWidth;
+      wrap.setAttribute('data-atstart', el.scrollLeft <= 4 ? '1' : '0');
+      wrap.setAttribute('data-atend', el.scrollLeft >= max - 4 ? '1' : '0');
+    };
+    el.addEventListener('scroll', ends, { passive: true });
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(ends); ro.observe(el); }
+    el.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', ends); });
+    setTimeout(ends, 50); setTimeout(ends, 900);
+    el.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) { el.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = { x: e.clientX, left: el.scrollLeft }; moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return; var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; el.classList.add('drag'); }
+      if (moved) el.scrollLeft = down.left - dx;
+    });
+    window.addEventListener('pointerup', function () { if (!down) return; down = null; el.classList.remove('drag'); });
+    // a real drag shouldn't also open a photo; a plain click still does
+    el.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
+  }
+  /* phone: keep --sheeth on the stage equal to the panel's real height, so the clothesline uses all the space above it */
+  initSheet(el) {
+    if (!el || el.shInit) return; el.shInit = true;
+    var go = function () { var st = el.closest('.stage') || el.parentNode; if (st && el.offsetHeight) st.style.setProperty('--sheeth', el.offsetHeight + 'px'); };
+    go(); setTimeout(go, 60); if ('ResizeObserver' in window) new ResizeObserver(go).observe(el);
+  }
+  /* (1) unpeg & fly: the tapped polaroid pops off its peg and flies to the centre; closing flies it back and the peg clips it again */
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  polAt(i) { return this.root ? this.root.querySelector('.pol[data-i="' + i + '"]') : null; }
+  openPhoto(i, src) {
+    var self = this, r = this.root;
+    if (this.flying) return;
+    this.setState({ lb: i });
+    if (!src || !r || this.reduced() || !src.animate) return;
+    var from = src.getBoundingClientRect(), peg = src.parentNode && src.parentNode.querySelector('.peg'), tries = 0;
+    if (peg && peg.animate) peg.animate([{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-28deg)', offset: .45 }, { transform: 'translateY(-4px) rotate(-12deg)' }], { duration: 520, easing: 'ease-out', fill: 'forwards' });
+    (function wait() {
+      var big = r.querySelector('.lb img.big');
+      if (!big || !big.getBoundingClientRect().width) { if (tries++ < 30) requestAnimationFrame(wait); return; }
+      src.classList.add('away');
+      var to = big.getBoundingClientRect(), tilt = parseFloat(getComputedStyle(src.parentNode).rotate) || 0;
+      big.style.transformOrigin = '0 0';
+      big.animate([
+        { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ') rotate(' + tilt + 'deg)' },
+        { transform: 'translate(0,0) scale(1) rotate(0deg)' }
+      ], { duration: 560, easing: 'cubic-bezier(.2,.85,.25,1)' });
+    })();
+  }
+  closePhoto() {
+    var self = this, r = this.root, i = this.state.lb;
+    if (i === null || i === undefined || this.flying) return;
+    var big = r && r.querySelector('.lb img.big'), lb = r && r.querySelector('.lb');
+    var done = function () {
+      self.flying = false;
+      if (r) r.querySelectorAll('.pol.away').forEach(function (p) { p.classList.remove('away'); });
+      self.setState({ lb: null });
+      var pol = self.polAt(i), peg = pol && pol.parentNode && pol.parentNode.querySelector('.peg');
+      if (peg && peg.animate) { peg.getAnimations().forEach(function (a) { a.cancel(); }); peg.animate([{ transform: 'translateY(-6px) rotate(-16deg)' }, { transform: 'translateY(2px) rotate(4deg)', offset: .6 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }
+      if (r) r.querySelectorAll('.peg').forEach(function (pg) { if (pg !== peg) pg.getAnimations().forEach(function (a) { a.cancel(); }); });
+    };
+    var pol = this.polAt(i), track = r && r.querySelector('.cltrack');
+    if (!big || !pol || !big.animate || this.reduced()) { done(); return; }
+    // bring the photo's spot on the line into view first, so it has somewhere to land
+    if (track) { var pr = pol.getBoundingClientRect(), tr = track.getBoundingClientRect(); if (pr.left < tr.left || pr.right > tr.right) track.scrollLeft += (pr.left + pr.width / 2) - (tr.left + tr.width / 2); }
+    pol.classList.add('away');
+    var from = big.getBoundingClientRect(), to = pol.getBoundingClientRect(), tilt = parseFloat(getComputedStyle(pol.parentNode).rotate) || 0;
+    this.flying = true;
+    big.style.transformOrigin = '0 0';
+    if (lb) lb.classList.add('leaving');
+    var a = big.animate([
+      { transform: 'none' },
+      { transform: 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + (to.width / from.width) + ',' + (to.height / from.height) + ') rotate(' + tilt + 'deg)' }
+    ], { duration: 480, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+    a.onfinish = done;
+    setTimeout(function () { if (self.flying) done(); }, 900);
+  }
+  /* (4) photos develop like instant film the first time they come into view */
+  initDevelop(el) {
+    var pols = el.querySelectorAll('.pol');
+    if (this.reduced() || !('IntersectionObserver' in window)) { pols.forEach(function (p) { p.classList.add('dev'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('dev'); io.unobserve(e.target); } });
+    }, { root: el, threshold: 0.45 });
+    pols.forEach(function (p) { io.observe(p); });
+    this.devIO = io;
+  }
+  /* reveal day for the photoshoot: YYYY-MM-DD in Tweaks, counted from midnight Philippine time (UTC+8) */
+  revealAt() { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(this.props.photosRevealOn ?? '2026-12-07').trim()); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], -8, 0, 0) : 0; }
+  initGallery() {
+    var self = this;
+    // flip from "Coming soon" to the photos on its own at midnight, if the page is open then
+    if (Date.now() < this.revealAt()) this.revTimer = setInterval(function () { if (Date.now() >= self.revealAt()) { clearInterval(self.revTimer); self.forceUpdate(); } }, 30000);
+    // arrow keys and Escape for the enlarged photo
+    this.onKey = function (e) {
+      if (self.state.lb === null || self.state.lb === undefined) return;
+      var n = self.photoCountNow || 1;
+      if (e.key === 'ArrowRight') self.setState({ lb: (self.state.lb + 1) % n });
+      else if (e.key === 'ArrowLeft') self.setState({ lb: (self.state.lb - 1 + n) % n });
+      else if (e.key === 'Escape') self.closePhoto();
+    };
+    document.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { if (this.devIO) this.devIO.disconnect(); this.stopMusic(); clearInterval(this.revTimer); if (this.onKey) document.removeEventListener('keydown', this.onKey); if (this.onMove && this.root) { this.root.removeEventListener('pointermove', this.onMove); this.root.removeEventListener('pointerleave', this.onLeave); this.root.removeEventListener('pointerdown', this.onDown); }
+    clearTimeout(this.retry);
+    if (this.io) this.io.disconnect();
+    this.tweens.forEach(function (t) { t.kill(); });
+  }
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  g() { return window.gsap; }
+  boot() {
+    var self = this;
+    if (!this.root || !window.gsap) { if (this.tries++ < 25) this.retry = setTimeout(function () { self.boot(); }, 120); return; }
+    if (this.reduced()) return;
+    var g = window.gsap, r = this.root, t = this.tweens;
+    var q = function (s) { return r.querySelector(s); }, qa = function (s) { return r.querySelectorAll(s); };
+    /* entrance (the countryside page has just turned to reveal this town) */
+    var intro = g.timeline({ paused: true });
+    intro.from(qa('.ca'), { y: -14, opacity: 0, filter: 'blur(4px)', duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 0.2)
+      .from(q('.card'), { x: 260, y: 40, rotation: 16, opacity: 0, duration: 1.1, ease: 'back.out(1.3)' }, 0.5)
+      .from(q('.sheet'), { yPercent: 100, duration: 1.1, ease: 'expo.out' }, 0.4)
+      .from(qa('.body > * , .foot'), { y: 14, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.9)
+      .from(qa('.mbtn'), { y: 10, opacity: 0, duration: 0.5, stagger: 0.03, ease: 'back.out(2)' }, 1.0)
+      .call(function () { if (!self.alive) { self.alive = true; self.ambient(g, q, qa, t); } }, null, 1.6);
+    t.push(intro);
+    this.intro = intro;
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { if (!self.seen) { self.seen = true; intro.restart(); } } else self.seen = false; }); }, { threshold: 0.15 });
+      this.io.observe(r);
+    } else intro.play();
+  }
+  /* the seaside breathes: laundry flutters, gulls glide, airmail drifts by, potted flowers sway */
+  ambient(g, q, qa, t) {
+    var laundry = q('.laundry');
+    var lw = g.timeline({ repeat: -1 });
+    lw.to(laundry, { skewX: -3, duration: 1.6, ease: 'sine.inOut' })
+      .to(laundry, { skewX: -1, duration: 0.9, ease: 'sine.inOut' })
+      .to(laundry, { skewX: -4, duration: 1.1, ease: 'sine.inOut' })
+      .to(laundry, { skewX: 1, duration: 1.8, ease: 'sine.inOut' })
+      .to(laundry, { skewX: 0, duration: 1.2, ease: 'sine.inOut' });
+    t.push(lw);
+    var W = this.root.offsetWidth, sf = q('.scenefit'), f = sf && sf.offsetHeight ? sf.offsetHeight / 936 : 1;
+    // clouds drift, the sailboats bob and wander, and the sea sparkles twinkle
+    var cld = q('.cld');
+    if (cld) t.push(g.to(cld, { x: -18 * f, duration: 24, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    [[q('.boat1'), 2.6, 0, 7], [q('.boat2'), 3.1, 0.8, 10]].forEach(function (b) {
+      if (!b[0]) return;
+      t.push(g.to(b[0], { rotation: 3, y: -1.2 * f, duration: b[1], ease: 'sine.inOut', yoyo: true, repeat: -1, delay: b[2] }));
+      t.push(g.to(b[0], { x: b[3] * f, duration: 14 + b[1] * 2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: b[2] }));
+    });
+    var spa = q('.spa'), spb = q('.spb');
+    if (spa && spb) {
+      g.set(spb, { opacity: 0.25 });
+      t.push(g.to(spa, { opacity: 0.25, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+      t.push(g.to(spb, { opacity: 1, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    }
+    [[q('.g1'), 150, 24, 0, 1], [q('.g2'), 190, 30, 7, 0.8]].forEach(function (b) {
+      g.set(b[0], { scale: b[4] });
+      t.push(g.fromTo(b[0], { x: W + 30, y: b[1] }, { x: -60, y: b[1] - 30, duration: b[2], ease: 'none', repeat: -1, repeatDelay: 4, delay: b[3] }));
+      t.push(g.to(b[0], { yPercent: 'random(-60,60)', duration: 'random(1.4,2.2)', ease: 'sine.inOut', yoyo: true, repeat: -1, repeatRefresh: true }));
+    });
+    [[q('.e1'), 92, 26, 2], [q('.e2'), 70, 34, 14]].forEach(function (e) {
+      t.push(g.fromTo(e[0], { x: -40, y: e[1], rotation: -12 }, { x: W + 40, y: e[1] + 26, rotation: 14, duration: e[2], ease: 'sine.inOut', repeat: -1, repeatDelay: 8, delay: e[3] }));
+    });
+  }
+  /* floatingPostcards: the answered card is mailed off, the next one flies in */
+  swapCard(apply) {
+    var self = this, g = this.g(), card = this.root && this.root.querySelector('.card');
+    if (!g || !card || this.reduced()) { apply(); return; }
+    g.to(card, { x: -280, y: -150, rotation: -24, opacity: 0, duration: 0.55, ease: 'power2.in', onComplete: function () {
+      apply();
+      setTimeout(function () {
+        var c2 = self.root.querySelector('.card');
+        if (c2) g.fromTo(c2, { x: 300, y: 40, rotation: 16, opacity: 0 }, { x: 0, y: 0, rotation: -3, opacity: 1, duration: 0.85, ease: 'back.out(1.3)' });
+      }, 30);
+    } });
+  }
+  celebrate() {
+    var g = this.g(); if (!g || this.reduced()) return;
+    var stars = this.root.querySelectorAll('.star');
+    g.fromTo(stars, { x: 0, y: 0, scale: 0.4, opacity: 1, rotation: 0 }, {
+      x: function (i) { return Math.cos(i / stars.length * Math.PI * 2) * g.utils.random(80, 130); },
+      y: function (i) { return Math.sin(i / stars.length * Math.PI * 2) * g.utils.random(70, 120); },
+      scale: 1.2, rotation: 180, opacity: 0, duration: 1.1, ease: 'power2.out' });
+    var card = this.root.querySelector('.card');
+    if (card) g.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1, ease: 'sine.inOut' });
+  }
+  wobble() {
+    var g = this.g(), card = this.root && this.root.querySelector('.card'); if (!g || !card || this.reduced()) return;
+    g.fromTo(card, { x: -10 }, { x: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' });
+  }
+  /* storybook page turn to Chapter 4: curls from the bottom-right corner, revealing the sky garden */
+  goNext() {
+    var self = this, r = this.root;
+    if (!r) return;
+    var link = r.querySelector('.nextlink'), g = window.gsap;
+    if (!g || this.reduced()) { if (link) link.click(); return; }
+    if (this.turning) return;
+    this.turning = true;
+    var W = r.offsetWidth, H = r.offsetHeight;
+    var under = r.querySelector('.under4'), wrap = r.querySelector('.tflapwrap'), flap = r.querySelector('.tflap');
+    function clip(poly, c) {
+      var out = [];
+      for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        var fa = a[0] + a[1] - c, fb = b[0] + b[1] - c, inA = fa >= 0, inB = fb >= 0;
+        if (inA) out.push(a);
+        if (inA !== inB) { var k = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); }
+      }
+      return out;
+    }
+    function css(pts) {
+      if (pts.length < 3) return 'polygon(0px 0px, 0px 0px, 0px 0px)';
+      return 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(', ') + ')';
+    }
+    var rect = [[0, 0], [W, 0], [W, H], [0, H]], st = { c: W + H };
+    function draw() {
+      var c = st.c, turned = clip(rect, c);
+      under.style.clipPath = css(turned);
+      flap.style.clipPath = css(turned.map(function (p) { return [c - p[1], c - p[0]]; }));
+    }
+    draw();
+    under.style.display = 'block';
+    wrap.style.display = 'block';
+    g.set(r, { pointerEvents: 'none' });
+    g.to(st, { c: -40, duration: 2.0, ease: 'power2.inOut', onUpdate: draw, onComplete: function () {
+      if (link) link.click();
+      setTimeout(function () { under.style.display = 'none'; wrap.style.display = 'none'; g.set(r, { pointerEvents: 'auto' }); self.turning = false; }, 800);
+    } });
+  }
+  /* bunny pointer trail: tiny leaves and golden sparkles drift down from the pointer */
+  initTrail() {
+    var self = this;
+    try { if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || this.reduced()) return; } catch (e) { return; }
+    var r = this.root; if (!r || this.trailOn) return; this.trailOn = true;
+    var cols = ['#A8CF7E', '#6D8F62', '#94B85E', '#E9A7A7', '#C9C46A'], last = 0, n = 0, live = 0;
+    this.onTrail = function (ev) {
+      var g = window.gsap; if (!g) return;
+      var now = Date.now(); if (now - last < 28 || live > 46) return; last = now;
+      var rr = r.getBoundingClientRect(), sc = rr.width / r.offsetWidth || 1;
+      var x = (ev.clientX - rr.left) / sc, y = (ev.clientY - rr.top) / sc;
+      var leaf = (n++ % 3) !== 2, p = document.createElement('span');
+      p.className = 'trailp ' + (leaf ? 'tl' : 'ts');
+      if (leaf) p.style.background = cols[n % cols.length];
+      r.appendChild(p); live++;
+      g.set(p, { x: x + 18 + Math.random() * 16, y: y + 52, rotation: Math.random() * 360, scale: 0.6 + Math.random() * 0.6, opacity: 0.95 });
+      g.to(p, { x: '+=' + (Math.random() * 40 - 20), y: '+=' + (leaf ? 30 + Math.random() * 40 : 10 + Math.random() * 20), rotation: '+=' + (Math.random() * 220 - 110), scale: leaf ? 0.4 : 0.2, opacity: 0, duration: leaf ? 1.1 + Math.random() * 0.6 : 0.7 + Math.random() * 0.4, ease: 'sine.out', onComplete: function () { if (p.parentNode) p.parentNode.removeChild(p); live--; } });
+    };
+    /* the bunny follows the pointer, leaning into the direction it moves */
+    var bun = document.createElement('span'); bun.className = 'bunnycur'; bun.setAttribute('aria-hidden', 'true'); r.appendChild(bun); this.bun = bun;
+    var g0 = window.gsap, mx = g0.quickTo(bun, 'x', { duration: 0.18, ease: 'power3.out' }), my = g0.quickTo(bun, 'y', { duration: 0.18, ease: 'power3.out' }), rot = g0.quickTo(bun, 'rotation', { duration: 0.5, ease: 'power2.out' }), px = null;
+    this.onMove = function (ev) {
+      var rr = r.getBoundingClientRect(), sc = rr.width / r.offsetWidth || 1;
+      var x = (ev.clientX - rr.left) / sc, y = (ev.clientY - rr.top) / sc;
+      if (px === null) { g0.set(bun, { x: x, y: y }); }
+      mx(x); my(y); rot(px === null ? 0 : Math.max(-14, Math.min(14, (x - px) * 1.2))); px = x;
+      g0.to(bun, { opacity: 1, duration: 0.2, overwrite: 'auto' });
+      clearTimeout(self.rotT); self.rotT = setTimeout(function () { rot(0); }, 120);
+      self.onTrail(ev);
+    };
+    this.onLeave = function () { px = null; g0.to(bun, { opacity: 0, duration: 0.2, overwrite: 'auto' }); };
+    this.onDown = function () { g0.fromTo(bun, { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }); };
+    r.addEventListener('pointermove', this.onMove);
+    r.addEventListener('pointerleave', this.onLeave);
+    r.addEventListener('pointerdown', this.onDown);
+  }
+  initTrailSoon() { var self = this, tries = 0; (function go() { if (self.root && window.gsap) self.initTrail(); else if (tries++ < 30) setTimeout(go, 150); })(); }
+
+  /* ---- background music (same on every chapter) ---- */
+  initMusic() { var self = this, n = 0; (function go() { if (self.root) self.setupMusic(); else if (n++ < 40) self.musRetry = setTimeout(go, 120); })(); }
+  musAllowed() { return true; }
+  setupMusic() {
+    if (this.mus) return;
+    var self = this, r = this.root, btn = r.querySelector('[data-mus]');
+    if (!btn) return;
+    var KEY = 'dylanMusic', TKEY = 'dylanMusicT', VOL = 0.35;
+    var store = function (st, k, v) { try { var s = window[st]; if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } };
+    var a = new Audio('/_blob/28394516ecf38752cf146baa92c62588'); a.loop = true; a.preload = 'auto'; a.volume = 0;
+    var bc = null, me = Math.random(), raf = 0, armed = false;
+    try { bc = new BroadcastChannel('dylan-music'); } catch (e) {}
+    var ui = function (on) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on'); };
+    var ramp = function (to, done) {
+      cancelAnimationFrame(raf); var from = a.volume, t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 900); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) raf = requestAnimationFrame(step); else if (done) done(); })(t0);
+    };
+    var arm = function () {
+      if (armed) return; armed = true;
+      var h = function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-mus]')) return;
+        r.removeEventListener('pointerdown', h, true); r.removeEventListener('keydown', h, true); armed = false;
+        if (store('localStorage', KEY) !== 'off' && self.musAllowed()) play();
+      };
+      r.addEventListener('pointerdown', h, true); r.addEventListener('keydown', h, true);
+    };
+    var play = function () {
+      // pick up where the song was on the previous chapter (if that was in the last 20 minutes)
+      var sv = String(store('localStorage', TKEY) || '').split('|'), t = parseFloat(sv[0]), at = +sv[1] || 0;
+      if (!isNaN(t) && Date.now() - at < 1200000 && a.currentTime < 0.5) { try { a.currentTime = t; } catch (e) {} }
+      var p = a.play();
+      var ok = function () { ui(true); ramp(VOL); if (bc) bc.postMessage(me); };
+      if (p && p.then) p.then(ok).catch(function () { ui(false); arm(); }); else ok();
+    };
+    var stop = function () { ui(false); ramp(0, function () { a.pause(); }); };
+    btn.addEventListener('click', function () {
+      var on = !btn.classList.contains('on');
+      store('localStorage', KEY, on ? 'on' : 'off');
+      if (on) play(); else stop();
+    });
+    var last = 0;
+    a.addEventListener('timeupdate', function () { if (Math.abs(a.currentTime - last) > 0.8) { last = a.currentTime; store('localStorage', TKEY, a.currentTime + '|' + Date.now()); } });
+    var save = function () { if (a.currentTime > 0) store('localStorage', TKEY, a.currentTime + '|' + Date.now()); };
+    window.addEventListener('pagehide', save);
+    if (bc) bc.onmessage = function (e) { if (e.data !== me && !a.paused) { ui(false); a.pause(); } };
+    var vis = function () { if (document.hidden) { if (!a.paused) { save(); a.pause(); self.musWas = true; } } else if (self.musWas) { self.musWas = false; play(); } };
+    document.addEventListener('visibilitychange', vis);
+    this.mus = { a: a, play: play, vis: vis, save: save, bc: bc };
+    ui(false);
+    if (store('localStorage', KEY) !== 'off' && this.musAllowed()) play();
+  }
+  stopMusic() {
+    clearTimeout(this.musRetry);
+    if (!this.mus) return;
+    this.mus.save(); this.mus.a.pause();
+    document.removeEventListener('visibilitychange', this.mus.vis); window.removeEventListener('pagehide', this.mus.save);
+    if (this.mus.bc) this.mus.bc.close();
+    this.mus = null;
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var total = this.playable.length || 1;
+    var curItem = this.milestones[s.order[s.qi]] || this.milestones[0];
+    var picked = s.picked, answered = picked !== null;
+    var months = [];
+    for (var n = 1; n <= 12; n++) {
+      (function (n) {
+        var isSoon = self.soonMonths.indexOf(n) >= 0;
+        var cls = isSoon ? 'soon' : '';
+        if (answered && !isSoon) cls = n === curItem.month ? 'right' : (n === picked ? 'wrong' : 'dim');
+        months.push({ n: n, label: 'Month ' + n, cls: cls, pick: function () {
+          if (isSoon || self.state.picked !== null) return;
+          var ok = n === curItem.month;
+          self.setState({ picked: n, score: self.state.score + (ok ? 1 : 0), results: (self.state.results || []).concat([ok ? 'right' : 'wrong']) });
+          if (ok) self.celebrate(); else self.wobble();
+        } });
+      })(n);
+    }
+    var ok = answered && picked === curItem.month;
+    var score = s.score;
+    var doneMsg = score === total ? 'Perfect! You know Dylan by heart.' : score >= Math.round(total * 0.75) ? "Wonderful! You've watched him grow." : score >= Math.round(total * 0.4) ? 'Lovely guesses! Every month was a new adventure.' : 'Every month brought a new surprise!';
+    var photos = this.photoshoot.map(function (p, i) {
+      var tilts = [-3, 2.2, -1.4, 3, -2.4, 1.6, -2, 2.6];
+      return { num: i + 1, src: p.src, thumb: p.thumb || p.src, hasSrc: !!p.src, noSrc: !p.src, caption: p.caption || '', alt: p.caption || ('Pre-birthday photo ' + (i + 1) + ' of Dylan'),
+        label: String(i + 1), itemStyle: '--ar: ' + (p.ar || 0.75), hangStyle: '--tilt: ' + tilts[i % tilts.length] + 'deg; animation-delay: -' + ((i * 0.7) % 4.4).toFixed(2) + 's',
+        polStyle: '--d: ' + (0.15 + i * 0.07).toFixed(2) + 's',
+        idx: i, arStyle: '--ar: ' + (p.ar || 0.75),
+        open: function (e) { self.openPhoto(i, e && e.currentTarget); } };
+    });
+    // photos stay hidden behind "Coming soon" until the reveal day (midnight, Philippine time), unless previewPhotos is on
+    var revealAt = this.revealAt(), nowT = Date.now(), revealed = !!this.props.previewPhotos || nowT >= revealAt;
+    var hasPhotos = revealed && this.photoshoot.some(function (p) { return !!p.src; });
+    var rmn = new Date(nowT + 8 * 3600000), rdt = new Date(revealAt + 8 * 3600000);
+    var rdays = Math.round((Date.UTC(rdt.getUTCFullYear(), rdt.getUTCMonth(), rdt.getUTCDate()) - Date.UTC(rmn.getUTCFullYear(), rmn.getUTCMonth(), rmn.getUTCDate())) / 86400000);
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var revealLabel = MONTHS[rdt.getUTCMonth()] + ' ' + rdt.getUTCDate();
+    var soonChip = rdays > 1 ? rdays + ' days to go' : rdays === 1 ? 'Unveiling tomorrow!' : 'Unveiling today!';
+    if (!hasPhotos) photos = [];
+    var lbi = s.lb === null ? 0 : s.lb;
+    this.photoCountNow = photos.length;
+    var stars = ['#F5D68A', '#E5A85A', '#FFFCF4', '#A9C46A', '#F5D68A', '#EFC3B4', '#FFFCF4', '#F5D68A', '#A9D6DF', '#E5A85A'].map(function (c) { return { color: c }; });
+    return {
+      setRoot: function (el) { self.root = el; },
+      setStrip: function (el) { self.strip = el; self.initLine(el); },
+      setSheet: function (el) { self.initSheet(el); },
+      sheetCls: s.view === 'gallery' && hasPhotos ? 'sheet compact' : 'sheet',
+      goNext: function () { self.goNext(); },
+      inGame: s.view === 'game', inDone: s.view === 'done', inGallery: s.view === 'gallery',
+      notGallery: s.view !== 'gallery', notInGame: s.view !== 'game',
+      cur: { num: s.qi + 1, src: curItem.src, hasSrc: !!curItem.src, noSrc: !curItem.src },
+      score: score,
+      barStyle: 'width:' + Math.round(((s.qi + (answered ? 1 : 0)) / total) * 100) + '%',
+      months: months,
+      answered: answered, notAnswered: !answered,
+      feedback: !answered ? '' : (ok ? 'Yes! Month ' + curItem.month + '. Well spotted!' : 'So close! This was month ' + curItem.month + '.'),
+      fbStyle: ok ? 'color:#2F6B3E' : 'color:#8A3B26',
+      nextLabel: s.qi === total - 1 ? 'See my score' : 'Next photo',
+      nextPhoto: function () {
+        if (self.state.qi >= total - 1) { self.swapCard(function () { self.setState({ view: 'done' }); }); return; }
+        self.swapCard(function () { self.setState({ qi: self.state.qi + 1, picked: null }); });
+      },
+      doneMsg: doneMsg,
+      replay: function () { self.setState({ view: 'game', order: self.shuffle(), qi: 0, picked: null, score: 0, results: [] }); },
+      toGallery: function () { self.setState({ view: 'gallery' }); },
+      backToGame: function () { self.setState({ view: s.qi === total - 1 && s.picked !== null ? 'done' : 'game' }); },
+      trail: (function () {
+        var res = s.results || [], out = [];
+        for (var ti = 0; ti < total; ti++) {
+          var st = res[ti] || (ti === s.qi ? 'cur' : '');
+          out.push({ cls: st, label: 'Postcard ' + (ti + 1) + (st === 'right' ? ': guessed right' : st === 'wrong' ? ': missed' : st === 'cur' ? ': now playing' : ': coming up'),
+            icon: st === 'right' ? 'M6 12.5 L10.5 17 L18 8' : st === 'wrong' ? 'M8 8 L16 16 M16 8 L8 16' : '' });
+        }
+        return out;
+      })(),
+      trailNote: (s.results || []).length ? (s.results || []).filter(function (x) { return x === 'right'; }).length + ' of ' + (s.results || []).length + ' right' : 'Let\'s begin!',
+      photos: photos, photoCount: photos.length, total: total,
+      hasPhotos: hasPhotos, noPhotos: !hasPhotos, galleryStrip: s.view === 'gallery' && hasPhotos, gallerySoon: s.view === 'gallery' && !hasPhotos,
+      photoLabel: hasPhotos ? photos.length + ' photos' : 'Coming soon', revealLabel: revealLabel, soonChip: soonChip,
+      lbTs: function (e) { var t = e.touches && e.touches[0]; self.lbX = t ? t.clientX : null; },
+      lbTe: function (e) { var t = e.changedTouches && e.changedTouches[0]; if (self.lbX == null || !t) return; var dx = t.clientX - self.lbX; self.lbX = null; if (Math.abs(dx) < 40) return; self.setState({ lb: ((s.lb || 0) + (dx < 0 ? 1 : -1) + photos.length) % photos.length }); },
+      lbOpen: s.lb !== null,
+      lbPhoto: photos[lbi],
+      lbPrev: function () { self.setState({ lb: (lbi - 1 + photos.length) % photos.length }); },
+      lbNext: function () { self.setState({ lb: (lbi + 1) % photos.length }); },
+      lbClose: function () { self.closePhoto(); },
+      stars: stars
+    };
+  }
+}
+</script>
+</body>
+</html>
