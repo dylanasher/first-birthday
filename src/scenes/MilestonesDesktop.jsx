@@ -27,10 +27,10 @@ export default class MilestonesDesktop extends React.Component {
       { month: 9, src: '/art/97eeccc20ce320136540afe19782045a.webp' },
       { month: 10, src: '/art/5da28a7eb117b12fbc4bbf87d17294f8.webp' },
       { month: 11, src: '' },   // photo to follow
-      { month: 12, src: '' }    // photo to follow
+      { month: 12, src: '/art/8a83a76266e6015721fd0adda0251b2a.webp' }
     ];
     /* months that haven't happened yet: shown greyed out with a "soon" tag and left out of the game */
-    this.soonMonths = [12];
+    this.soonMonths = [];
     var soon = this.soonMonths;
     /* only months that have a photo (and aren't "soon") become postcards in the game */
     this.playable = [];
