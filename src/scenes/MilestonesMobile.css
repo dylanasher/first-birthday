@@ -115,7 +115,11 @@ background-position:0 0,clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) *
 .dc-MilestonesMobile .soonbox .soonp{font-size:14px}
 .dc-MilestonesMobile .trailbox{margin-top:14px}
 .dc-MilestonesMobile .vine{display:block;width:100%;height:18px;opacity:.9}
-.dc-MilestonesMobile .stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:8px}
+.dc-MilestonesMobile .stamps{display:grid;grid-template-columns:repeat(var(--tc9,10),minmax(0,1fr));gap:5px;margin-top:8px}
+/* the trail fits more cards per row on wider screens; the scene sets the balanced count for each width */
+@container (min-width: 345px){.dc-MilestonesMobile .stamps{grid-template-columns:repeat(var(--tc11,10),minmax(0,1fr))}}
+@container (min-width: 450px){.dc-MilestonesMobile .stamps{grid-template-columns:repeat(var(--tc14,10),minmax(0,1fr))}}
+@container (min-width: 600px){.dc-MilestonesMobile .stamps{grid-template-columns:repeat(var(--tc18,10),minmax(0,1fr))}}
 .dc-MilestonesMobile .stp{position:relative;aspect-ratio:4/5;border-radius:4px;display:flex;align-items:center;justify-content:center;background:rgba(255,252,244,.55);border:1.5px dashed rgba(94,74,54,.35);color:transparent;transition:background .35s ease,border-color .35s ease,transform .35s ease}
 .dc-MilestonesMobile .stp svg{width:62%;height:62%}
 .dc-MilestonesMobile .stp::after{content:'';position:absolute;inset:2px;border-radius:2px;border:1px solid rgba(255,255,255,.45);pointer-events:none}

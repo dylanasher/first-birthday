@@ -300,6 +300,8 @@ export default class MilestonesMobile extends React.Component {
         }
         return out;
       })(),
+      /* postcard trail columns: as few rows as fit, with the cards shared evenly across them (no lone card on the last row) */
+      trailStyle: (function () { function bal(max) { return Math.ceil(total / Math.ceil(total / max)); } return { '--tc9': bal(9), '--tc11': bal(11), '--tc14': bal(14), '--tc18': bal(18) }; })(),
       trailNote: (s.results || []).length ? (s.results || []).filter(function (x) { return x === 'right'; }).length + ' of ' + (s.results || []).length + ' right' : 'Let\'s begin!',
       photos: photos, photoCount: photos.length, total: total,
       hasPhotos: hasPhotos, noPhotos: !hasPhotos, galleryStrip: s.view === 'gallery' && hasPhotos, gallerySoon: s.view === 'gallery' && !hasPhotos,
@@ -520,7 +522,7 @@ export default class MilestonesMobile extends React.Component {
                         {v.trailNote}
                       </p>
                     </div>
-                    <div className="stamps" role="list" aria-label="Your guesses so far">
+                    <div className="stamps" style={v.trailStyle} role="list" aria-label="Your guesses so far">
                       {(v.trail || []).map((t, t$i) => (
                         <React.Fragment key={t$i}>
                           <span className={`stp ${t?.cls}`} role="listitem" aria-label={t?.label}>
