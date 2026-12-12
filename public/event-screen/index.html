@@ -112,8 +112,6 @@ h1{margin:.2em 0 0;font-family:'Pinyon Script',cursive;font-weight:400;font-size
 .fs{position:fixed;right:14px;top:14px;z-index:9;height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(47,90,46,.88);color:#FFF4DC;font:800 14px Nunito,sans-serif;cursor:pointer;opacity:.9;transition:opacity .4s}
 .fs.hide{opacity:0;pointer-events:none}
 .stage.idle{cursor:none}
-/* desktop (mouse/trackpad): no button; the first click or key press anywhere goes full screen */
-@media (hover:hover) and (pointer:fine){.fs{display:none}}
 /* tablet / phone portrait: stack title, QR, steps */
 /* touch screens only: a desktop window keeps the full landscape background whatever its shape */
 @media (max-aspect-ratio: 1/1) and (pointer: coarse){
@@ -197,19 +195,10 @@ if (!reduce) {
 }
 
 const fsb = document.getElementById('fs'), stage = document.getElementById('stage');
-const goFull = () => {
+fsb.addEventListener('click', () => {
   const el = document.documentElement;
-  if (document.fullscreenElement || !el.requestFullscreen) return;
-  try { const r = el.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
-};
-fsb.addEventListener('click', goFull);
-/* desktop: browsers only allow full screen after a click or key press, so the first one anywhere does it
-   (and again after Esc). Try once on load too, in case the browser already allows it. */
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  goFull();
-  addEventListener('pointerdown', goFull);
-  addEventListener('keydown', e => { if (e.key !== 'Escape') goFull(); });
-}
+  try { const r = el.requestFullscreen ? el.requestFullscreen() : null; if (r && r.catch) r.catch(() => {}); } catch (e) {}
+});
 let idle;
 const wake = () => { fsb.classList.remove('hide'); stage.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { fsb.classList.add('hide'); stage.classList.add('idle'); }, 3000); };
 ['mousemove', 'touchstart', 'keydown'].forEach(t => addEventListener(t, wake, { passive: true }));

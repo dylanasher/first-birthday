@@ -108,8 +108,8 @@ into your Google Drive. The link lives in
 instead. Guests can only add files, never see or delete them.
 
 The full-screen QR sign for the TV at the party is `public/event-screen/`, live at
-https://dylanasher.github.io/first-birthday/event-screen/ (locally: http://localhost:5173/event-screen/).
-On a computer, the first click or key press anywhere makes it full screen. If the link ever
+https://dylanasher.github.io/first-birthday/event-screen/ (locally: http://localhost:5173/event-screen/). Press
+**Full screen** to hide the browser bars. If the link ever
 changes, update `UPLOAD_URL` in both `src/lib/uploads.js` and `public/event-screen/index.html`.
 
 **Close uploads about a week after the party:** in Apps Script set `UPLOADS_OPEN: false` in Code.gs,
