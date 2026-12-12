@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Your Moments</title>
+<meta name="claude:search" content="A full-screen party sign that shows a big QR code guests scan to upload their photos and videos. Storybook watercolor look: a cream scrapbook table with a vintage camera and flowers, Dylan's photoshoot pictures in polaroids taped down with washi tape, three simple steps and rotating reminders. Works as a TV display, a tablet sign or a printed poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, family party: a sign people smile at from across the room.
+   IDEA: the invitation's clothesline: polaroids of Dylan pegged on a rope, and the biggest polaroid is the QR code.
+   PICTURE: the sunrise picnic painting fills the screen; the clothesline and QR polaroid hang across it.
+   COLOUR and TYPE: sunrise peach + leaf green + gold; Pinyon Script title, Caveat notes, Nunito steps.
+   LAYOUT: landscape TV: words left, clothesline + QR right. Portrait/phone: title, QR, steps stacked. */
+:root{color-scheme:light;--green:#2F5A2E;--ink:#2B2A26;--cream:#FFFBF2;--gold:#F2B84B;--rose:#E39A8C;--muted:#5E5546}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#F3D9B5;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;container-type:size}
+.bg{position:absolute;inset:0;background:#F6E7CB url(bg-wide.webp) 50% 50%/cover no-repeat;transform:scale(1.01);animation:breathe 20s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.035)}}
+.wash{position:absolute;inset:0;background:radial-gradient(ellipse 42% 62% at 24% 50%,rgba(255,247,232,.8),rgba(255,247,232,.5) 55%,rgba(255,247,232,0) 100%)}
+.grid{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:center;gap:2vw;padding:4vh 4vw}
+</style>
+<div class="stage" id="stage">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wash" aria-hidden="true"></div>
+  <div class="grid">
+
+<style>
+.words{display:flex;flex-direction:column;justify-content:center;padding-left:3vw;text-shadow:0 0 3px #FFF6E4,0 0 10px #FFF6E4,0 0 18px #FFF6E4}
+.steps b{text-shadow:none}
+.kick{margin:0;font-weight:800;font-size:clamp(13px,1.5cqh,18px);letter-spacing:.18em;text-transform:uppercase;color:#7A6A55}
+h1{margin:.2em 0 0;font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(46px,9.4cqh,112px);line-height:1.02;color:var(--green);text-wrap:balance}
+.lead{margin:.6em 0 0;max-width:30ch;font-size:clamp(17px,2.5cqh,28px);line-height:1.35;color:var(--muted)}
+.steps{list-style:none;margin:3.2cqh 0 0;padding:0;display:grid;gap:1.6cqh}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;font-size:clamp(16px,2.4cqh,27px);font-weight:700}
+.steps b{display:flex;align-items:center;justify-content:center;width:clamp(34px,5.2cqh,56px);aspect-ratio:1;border-radius:50%;background:var(--green);color:#FFF4DC;font-family:'Caveat',cursive;font-size:clamp(22px,3.6cqh,40px);box-shadow:0 6px 14px rgba(47,90,46,.25)}
+.steps small{display:block;font-weight:600;font-size:.72em;color:var(--muted)}
+.ticker{position:relative;margin-top:3.4cqh;height:clamp(40px,6cqh,70px)}
+.ticker p{position:absolute;inset:0;margin:0;display:flex;align-items:center;font-family:'Caveat',cursive;font-size:clamp(26px,4.6cqh,52px);color:#C9704F;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
+.ticker p.on{opacity:1;transform:none}
+</style>
+    <section class="words">
+      <p class="kick">Dylan's Baptism &amp; 1st Birthday</p>
+      <h1>Be our photographer today!</h1>
+      <p class="lead">Share your photos and videos from the party, and you can view everyone's after the celebration.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Scan the QR code<small>with your phone camera</small></span></li>
+        <li><b>2</b><span>Type your name<small>so we can credit your shots</small></span></li>
+        <li><b>3</b><span>Upload photos &amp; videos<small>as many as you like, all day</small></span></li>
+      </ol>
+      <div class="ticker" id="ticker" aria-live="polite"></div>
+    </section>
+
+<style>
+.line{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.rope{display:none}
+.hang{position:absolute;display:flex;flex-direction:column;align-items:center;transform-origin:50% 50%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-6px) rotate(.8deg)}}
+.peg{position:relative;z-index:2;width:clamp(60px,9cqh,110px);height:clamp(20px,3cqh,34px);margin-bottom:clamp(-17px,-1.5cqh,-10px);rotate:-4deg;opacity:.9;background:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.2px) 0 0/9px 9px,#F2A9B2;box-shadow:0 1px 2px rgba(60,40,20,.18);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.h1 .peg{rotate:6deg;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),repeating-linear-gradient(0deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px),#9CC08A}
+.h3 .peg{rotate:-8deg}
+.hq .peg{width:clamp(90px,14cqh,170px)}
+.pol{background:var(--cream);padding:clamp(8px,1.2cqh,14px) clamp(8px,1.2cqh,14px) clamp(28px,4.6cqh,54px);border-radius:3px;box-shadow:0 18px 32px rgba(60,40,20,.28);position:relative}
+.pol img{display:block;border-radius:2px;object-fit:cover}
+.h1 .pol,.h3 .pol{padding-bottom:clamp(18px,3cqh,36px)}
+.pol .cap{position:absolute;left:0;right:0;bottom:clamp(4px,.9cqh,12px);text-align:center;font-family:'Caveat',cursive;font-size:clamp(18px,3cqh,34px);color:#6B5640;white-space:nowrap}
+.h1{left:0;top:24%;rotate:-5deg}.h1 img{width:clamp(110px,19cqh,230px);aspect-ratio:337/520}
+.h3{right:0;top:28%;animation-delay:-2.4s}.h3 img{width:clamp(130px,24cqh,290px);aspect-ratio:520/379}
+.hq{left:50%;top:13%;translate:-50% 0;animation-duration:7s;animation-delay:-1s;z-index:3}
+.qrpol{padding:clamp(14px,2.2cqh,26px) clamp(14px,2.2cqh,26px) clamp(46px,7.6cqh,88px);text-align:center}
+.qr{width:clamp(200px,44cqh,460px);aspect-ratio:1;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative}
+.qr svg{width:100%;height:100%;display:block}
+.qr .glow{position:absolute;inset:-10px;border-radius:14px;box-shadow:0 0 0 4px rgba(242,184,75,.0);animation:pulse 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,184,75,.55),0 0 34px 8px rgba(242,184,75,.35)}}
+.qrpol .cap{font-size:clamp(24px,4.4cqh,50px);color:var(--green);bottom:clamp(8px,1.6cqh,20px)}
+.ph{width:100%;height:100%;border:3px dashed #D9B867;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;color:var(--muted);font-weight:700;font-size:clamp(14px,2cqh,20px);background:repeating-linear-gradient(45deg,#FFFDF7 0 14px,#FFF6E4 14px 28px)}
+.ph svg{width:30%;height:auto}
+.egg{position:absolute;right:1%;bottom:2%;width:clamp(90px,17cqh,190px);animation:bop 1.4s ease-in-out infinite;transform-origin:50% 92%;filter:drop-shadow(0 8px 10px rgba(60,40,20,.25))}
+@keyframes bop{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+.bubble{position:absolute;right:calc(3% + clamp(80px,15cqh,170px));bottom:calc(4% + clamp(70px,13cqh,150px));background:#fff;border-radius:18px;padding:.4em .8em;font-family:'Caveat',cursive;font-size:clamp(20px,3.4cqh,38px);color:var(--green);box-shadow:0 8px 16px rgba(60,40,20,.18);white-space:nowrap}
+.bubble::after{content:"";position:absolute;right:-8px;bottom:12px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;font-style:normal;color:var(--rose);opacity:.8;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110cqh) rotate(30deg);opacity:0}}
+</style>
+    <section class="line" aria-label="QR code to upload photos and videos">
+      <svg class="rope" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 Q50 9 100 1" fill="none" stroke="#B88A5A" style="stroke-width: 3; vector-effect: non-scaling-stroke"></path></svg>
+      <div class="hang h1" aria-hidden="true"><span class="peg"></span><div class="pol"><img src="p1.webp" alt=""></div></div>
+      <div class="hang hq"><span class="peg"></span>
+        <div class="pol qrpol"><div class="qr" id="qr"><span class="glow"></span></div><span class="cap">Scan me!</span></div>
+      </div>
+      <img class="egg" src="egg.png" alt="">
+      <span class="bubble">Don't forget to share!</span>
+    </section>
+  </div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+</div>
+
+<style>
+.fs{position:fixed;right:14px;top:14px;z-index:9;height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(47,90,46,.88);color:#FFF4DC;font:800 14px Nunito,sans-serif;cursor:pointer;opacity:.9;transition:opacity .4s}
+.fs.hide{opacity:0;pointer-events:none}
+.stage.idle{cursor:none}
+/* tablet / phone portrait: stack title, QR, steps */
+@container (max-aspect-ratio: 1/1){}
+@media (max-aspect-ratio: 1/1){
+  .bg{background:url(bg-top.webp) 50% 0/100% auto no-repeat,url(bg-bot.webp) 50% 100%/100% auto no-repeat,#FEEAC3 url(bg-paper.webp) 50% 50%/cover no-repeat}
+  .wash{background:none}
+  body{overflow:auto}
+  .stage{height:auto;min-height:100vh;container-type:inline-size}
+  .grid{grid-template-columns:minmax(0,1fr);padding:min(4vw,2vh) 6vw 24cqw;gap:min(3vw,1.4vh)}
+  .words{text-align:center;align-items:center;order:0}
+  h1{font-size:clamp(38px,min(10.5cqw,5.2vh),100px);line-height:.98}
+  .kick{font-size:clamp(12px,2.6cqw,22px)}
+  .lead{font-size:clamp(15px,min(3.6cqw,2.1vh),30px);margin-inline:auto;max-width:34ch}
+  .steps{text-align:left;margin-top:min(5cqw,2.6vh);gap:min(3cqw,1.6vh)}
+  .steps li{font-size:clamp(15px,min(3.8cqw,2vh),30px)}
+  .steps b{width:clamp(34px,8cqw,64px);font-size:clamp(22px,5.6cqw,46px)}
+  .ticker{width:100%;margin-top:min(4cqw,2vh);height:clamp(56px,min(14cqw,7vh),110px)}
+  .ticker p{justify-content:center;text-align:center;font-size:clamp(22px,min(6.4cqw,3.4vh),54px)}
+  .line{order:-1;height:auto;padding:min(11cqw,6vh) 0 min(3cqw,1.5vh);min-height:0}
+  .hang{position:relative}
+  .hq{left:auto;top:auto;translate:none}
+  .qr{width:clamp(170px,min(58cqw,25vh),520px)}
+  .h1,.h3,.bubble{display:none}
+  .egg{width:clamp(70px,18cqw,150px);right:0;bottom:0}
+  .rope{top:3cqw}
+}
+@media print{
+  .fs,.hearts,.bubble{display:none}
+  .bg,.hang,.egg,.qr .glow{animation:none}
+  body{overflow:visible}
+}
+</style>
+<button class="fs" id="fs" type="button">Full screen</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* ▼ Paste the guest upload link here (the Apps Script web-app URL ending in /exec). */
+const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbx3W7m04_yn_9-RBrLpypRotOi3_wNxhIiIc8IRep3IsmtZykb21i_or6kbXe6NFPk-PA/exec';
+
+const box = document.getElementById('qr');
+function drawQR() {
+  if (!UPLOAD_URL || typeof qrcode !== 'function') {
+    box.insertAdjacentHTML('beforeend', '<div class="ph"><svg viewBox="0 0 48 48" fill="none" stroke="#B88A5A" stroke-width="3" stroke-linecap="round"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 30h6v6M42 28v14H30"/></svg>The QR code appears here once the upload link is added.</div>');
+    return;
+  }
+  const q = qrcode(0, 'M');
+  q.addData(UPLOAD_URL);
+  q.make();
+  box.insertAdjacentHTML('beforeend', q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }));
+}
+drawQR();
+
+const msgs = [
+  'Caught Dylan’s big smile? Share it!',
+  'Got a video of the cake candle? Upload it!',
+  'Snapped a selfie with the birthday boy?',
+  'Every photo goes into Dylan’s album ♡',
+  'Videos count too: big or small!',
+  'You can view everyone’s photos after the party'
+];
+const tk = document.getElementById('ticker');
+tk.innerHTML = msgs.map(m => '<p></p>').join('');
+const ps = tk.querySelectorAll('p');
+ps.forEach((p, i) => { p.textContent = msgs[i]; });
+let k = 0; ps[0].classList.add('on');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+setInterval(() => { ps[k].classList.remove('on'); k = (k + 1) % ps.length; ps[k].classList.add('on'); }, 4500);
+
+if (!reduce) {
+  const hb = document.getElementById('hearts');
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement('i');
+    h.textContent = i % 3 ? '♡' : '✦';
+    h.style.left = (Math.random() * 100) + '%';
+    h.style.fontSize = (14 + Math.random() * 22) + 'px';
+    h.style.animationDuration = (12 + Math.random() * 14) + 's';
+    h.style.animationDelay = (-Math.random() * 20) + 's';
+    if (i % 3 === 0) h.style.color = '#F2B84B';
+    hb.appendChild(h);
+  }
+}
+
+const fsb = document.getElementById('fs'), stage = document.getElementById('stage');
+fsb.addEventListener('click', () => {
+  const el = document.documentElement;
+  try { const r = el.requestFullscreen ? el.requestFullscreen() : null; if (r && r.catch) r.catch(() => {}); } catch (e) {}
+});
+let idle;
+const wake = () => { fsb.classList.remove('hide'); stage.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { fsb.classList.add('hide'); stage.classList.add('idle'); }, 3000); };
+['mousemove', 'touchstart', 'keydown'].forEach(t => addEventListener(t, wake, { passive: true }));
+wake();
+}
+</script>
+</body>
+</html>

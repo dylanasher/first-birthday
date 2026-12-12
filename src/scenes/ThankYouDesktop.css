@@ -43,3 +43,18 @@
    In front of the painting, behind the foreground flowers. Positioned in % of the painting so it stays put at every size. */
 .dc-ThankYouDesktop .totoro{position:absolute;left:26.63%;top:70.99%;width:7.12%;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 5px rgba(40,50,20,.28));transform-origin:50% 100%}
 
+
+
+/* Guest uploads: the "Share your moments" card (handoff/HANDOFF-GUEST-UPLOADS.md) */
+.dc-ThankYouDesktop .share{position:relative;margin:18px auto 4px;max-width:440px;padding:16px 16px 16px;box-sizing:border-box;border-radius:20px;background:rgba(255,253,248,.74);box-shadow:0 10px 24px rgba(40,50,80,.14),inset 0 0 0 1px rgba(109,143,98,.3)}
+.dc-ThankYouDesktop .share .tape{position:absolute;left:50%;top:-9px;width:84px;height:20px;margin-left:-42px;transform:rotate(-3deg);opacity:.92;background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 2.1px) 0 0/8px 8px,#F2A9B2;box-shadow:0 1px 2px rgba(60,40,20,.18)}
+.dc-ThankYouDesktop .shk{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#557A4C}
+.dc-ThankYouDesktop .shh{margin:2px 0 4px;font-family:'Pinyon Script',cursive;font-weight:400;font-size:32px;line-height:1.1;color:#3A4A7A}
+.dc-ThankYouDesktop .act.up{background:linear-gradient(135deg,#7FA372,#557A4C);border-color:transparent;color:#FFF9F0;box-shadow:0 8px 18px rgba(85,122,76,.35)}
+.dc-ThankYouDesktop .act.up:hover{background:linear-gradient(135deg,#86AB79,#5C8253)}
+.dc-ThankYouDesktop .soon{margin:10px 0 0;font-size:13px;font-style:italic;color:#6B5E7E}
+.dc-ThankYouDesktop .share{max-width:none;display:flex;align-items:center;gap:18px;text-align:left}
+.dc-ThankYouDesktop .share .shtxt{flex:1;min-width:0}
+.dc-ThankYouDesktop .shqr{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 6px;border-radius:6px;background:#FFFDF7;box-shadow:0 8px 18px rgba(60,40,20,.18);transform:rotate(2deg)}
+.dc-ThankYouDesktop .shqr svg{display:block;width:104px;height:104px}
+.dc-ThankYouDesktop .shqr p{margin:0;font-size:11px;font-weight:700;color:#557A4C}

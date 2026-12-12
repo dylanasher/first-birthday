@@ -3,6 +3,7 @@
 import React from 'react';
 import { gsap } from 'gsap';
 import { Link } from 'react-router-dom';
+import { UPLOAD_URL, hasUpload } from '../lib/uploads.js';
 import './ThankYouMobile.css';
 
 export default class ThankYouMobile extends React.Component {
@@ -212,6 +213,24 @@ export default class ThankYouMobile extends React.Component {
             <p className="sig a">
               {"With love, Dave, Alyana & Dylan"}
             </p>
+            <div className="share a">
+              <span className="tape" aria-hidden="true" />
+              <p className="shk">After the party</p>
+              <h2 className="shh">Share your moments</h2>
+              <p className="msg">Took photos or videos at the party? Add them to Dylan's album, and you can view everyone's after the celebration.</p>
+              {hasUpload ? (
+                <div className="acts">
+                  <a className="act up" href={UPLOAD_URL} target="_blank" rel="noopener">
+                    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" style={{"strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round"}}>
+                      <path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z M12 16.5 A3.5 3.5 0 1 0 12.01 9.5 A3.5 3.5 0 1 0 12 16.5" />
+                    </svg>
+                    Upload photos &amp; videos
+                  </a>
+                </div>
+              ) : (
+                <p className="soon">The upload link opens on party day.</p>
+              )}
+            </div>
             <div className="acts a">
               <a className="act primary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Dylan%27s%20Baptism%20%26%20First%20Birthday&dates=20261213T053000Z/20261213T090000Z&location=Santuario%20de%20San%20Antonio%20Parish%2C%203117%20McKinley%20Rd%2C%20Forbes%20Park%2C%20Makati%20City&details=Baptism%201%3A30%20PM%20at%20Santuario%20de%20San%20Antonio%20Parish%2C%20then%20the%20celebration%20at%20the%20Santuario%20de%20San%20Antonio%20Social%20Hall." target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" style={{"strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round"}}>

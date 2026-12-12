@@ -57,3 +57,13 @@ top:clamp(calc(100cqh - var(--sh)), calc(50cqh - var(--sh) * 0.634), 0px)}
    Low enough to stay above the message card. Positioned in % of the painting so it holds at every size. */
 .dc-ThankYouMobile .totoro{position:absolute;left:65.9%;top:50.1%;width:18.52%;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 5px rgba(40,50,20,.28));transform-origin:50% 100%}
 
+
+
+/* Guest uploads: the "Share your moments" card (handoff/HANDOFF-GUEST-UPLOADS.md) */
+.dc-ThankYouMobile .share{position:relative;margin:18px auto 4px;max-width:440px;padding:16px 16px 16px;box-sizing:border-box;border-radius:20px;background:rgba(255,253,248,.74);box-shadow:0 10px 24px rgba(40,50,80,.14),inset 0 0 0 1px rgba(109,143,98,.3)}
+.dc-ThankYouMobile .share .tape{position:absolute;left:50%;top:-9px;width:84px;height:20px;margin-left:-42px;transform:rotate(-3deg);opacity:.92;background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 2.1px) 0 0/8px 8px,#F2A9B2;box-shadow:0 1px 2px rgba(60,40,20,.18)}
+.dc-ThankYouMobile .shk{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#557A4C}
+.dc-ThankYouMobile .shh{margin:2px 0 4px;font-family:'Pinyon Script',cursive;font-weight:400;font-size:32px;line-height:1.1;color:#3A4A7A}
+.dc-ThankYouMobile .act.up{background:linear-gradient(135deg,#7FA372,#557A4C);border-color:transparent;color:#FFF9F0;box-shadow:0 8px 18px rgba(85,122,76,.35)}
+.dc-ThankYouMobile .act.up:hover{background:linear-gradient(135deg,#86AB79,#5C8253)}
+.dc-ThankYouMobile .soon{margin:10px 0 0;font-size:13px;font-style:italic;color:#6B5E7E}
