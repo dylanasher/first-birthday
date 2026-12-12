@@ -101,13 +101,15 @@ instead, with the same columns.
 
 ## Guest photo & video uploads
 
-Chapter 8 has a **Share your moments** card. Its button (and, on desktop, a QR code) opens the
-Google Apps Script upload page, which saves guests' files into your Google Drive. The link lives in
+Chapter 8 has a **Share your moments** card. Its button opens the party QR sign below; on desktop
+the card's QR code goes straight to the Google Apps Script upload page, which saves guests' files
+into your Google Drive. The link lives in
 `src/lib/uploads.js` (`UPLOAD_URL`); set it to `''` to show "The upload link opens on party day."
 instead. Guests can only add files, never see or delete them.
 
 The full-screen QR sign for the TV at the party is `public/event-screen/`, live at
-https://dylanasher.github.io/first-birthday/event-screen/ (press **Full screen**). If the link ever
+https://dylanasher.github.io/first-birthday/event-screen/ (locally: http://localhost:5173/event-screen/).
+On a computer, the first click or key press anywhere makes it full screen. If the link ever
 changes, update `UPLOAD_URL` in both `src/lib/uploads.js` and `public/event-screen/index.html`.
 
 **Close uploads about a week after the party:** in Apps Script set `UPLOADS_OPEN: false` in Code.gs,

@@ -5,6 +5,9 @@ import qrcode from 'qrcode-generator';
 
 export const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbx3W7m04_yn_9-RBrLpypRotOi3_wNxhIiIc8IRep3IsmtZykb21i_or6kbXe6NFPk-PA/exec';
 
+/** The party QR sign (public/event-screen/). The Chapter 8 button opens it. */
+export const EVENT_SCREEN_URL = import.meta.env.BASE_URL + 'event-screen/';
+
 export const hasUpload = /^https:\/\//.test(UPLOAD_URL);
 
 let cache = null;

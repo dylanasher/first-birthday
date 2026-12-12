@@ -3,7 +3,7 @@
 import React from 'react';
 import { gsap } from 'gsap';
 import { Link } from 'react-router-dom';
-import { UPLOAD_URL, hasUpload } from '../lib/uploads.js';
+import { EVENT_SCREEN_URL, hasUpload } from '../lib/uploads.js';
 import './ThankYouMobile.css';
 
 export default class ThankYouMobile extends React.Component {
@@ -220,7 +220,7 @@ export default class ThankYouMobile extends React.Component {
               <p className="msg">Took photos or videos at the party? Add them to Dylan's album, and you can view everyone's after the celebration.</p>
               {hasUpload ? (
                 <div className="acts">
-                  <a className="act up" href={UPLOAD_URL} target="_blank" rel="noopener">
+                  <a className="act up" href={EVENT_SCREEN_URL} target="_blank" rel="noopener">
                     <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" style={{"strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round"}}>
                       <path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z M12 16.5 A3.5 3.5 0 1 0 12.01 9.5 A3.5 3.5 0 1 0 12 16.5" />
                     </svg>
